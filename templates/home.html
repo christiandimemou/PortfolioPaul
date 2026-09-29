@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Paul TAFEM — Communication · Marketing · Publicité
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =====================================================
+     NAVIGATION
+====================================================== -->
+
+<header class="site-header">
+
+    <div class="container nav-container">
+
+        <a href="#accueil" class="brand">
+
+            <span class="brand-mark">
+                PT
+            </span>
+
+            <span class="brand-separator"></span>
+
+            <span class="brand-name">
+                PAUL <strong>TAFEM</strong>
+            </span>
+
+        </a>
+
+
+        <nav class="main-navigation">
+
+            <a href="#accueil" class="nav-link active">
+                Accueil
+            </a>
+
+            <a href="#apropos" class="nav-link">
+                À propos
+            </a>
+
+            <a href="#experience" class="nav-link">
+                Expérience
+            </a>
+
+            <a href="#expertise" class="nav-link">
+                Expertise
+            </a>
+
+            <a href="#services" class="nav-link">
+                Services
+            </a>
+
+            <a href="#projets" class="nav-link">
+                Projets
+            </a>
+
+            <a href="#parcours" class="nav-link">
+                Parcours
+            </a>
+
+            <a href="#contact" class="nav-link">
+                Me contacter
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <button
+                type="button"
+                class="theme-toggle"
+                aria-label="Changer le thème"
+            >
+                <i class="fa-regular fa-sun"></i>
+            </button>
+
+            {% if profile.cv %}
+
+                <a
+                    href="{{ profile.cv.url }}"
+                    class="nav-cv-button"
+                    download
+                >
+                    Télécharger CV
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <button
+            class="mobile-menu-button"
+            type="button"
+            aria-label="Ouvrir le menu"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+====================================================== -->
+
+<main>
+
+<section
+    id="accueil"
+    class="hero-section"
+>
+
+    <!-- Background effects -->
+
+    <div class="hero-grid"></div>
+
+    <div class="hero-glow hero-glow-left"></div>
+
+    <div class="hero-glow hero-glow-right"></div>
+
+
+    <div class="container hero-container">
+
+        <!-- =============================================
+             LEFT SIDE
+        ============================================== -->
+
+        <div class="hero-content">
+
+            <div class="hero-category reveal reveal-delay-1">
+
+                <span class="category-line"></span>
+
+                <span>
+                    {{ profile.profession }}
+                </span>
+
+            </div>
+
+
+            <h1 class="hero-title reveal reveal-delay-2">
+
+                {{ profile.hero_title|safe }}
+
+            </h1>
+
+
+            <p class="hero-description reveal reveal-delay-3">
+
+                {{ profile.short_description }}
+
+            </p>
+
+
+            <!-- CTA -->
+
+            <div class="hero-actions reveal reveal-delay-4">
+
+                <a
+                    href="#projets"
+                    class="btn btn-primary"
+                >
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    <span>
+                        Voir mes projets
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                </a>
+
+
+                {% if profile.cv %}
+
+                    <a
+                        href="{{ profile.cv.url }}"
+                        class="btn btn-secondary"
+                        download
+                    >
+
+                        <i class="fa-solid fa-download"></i>
+
+                        <span>
+                            Télécharger CV
+                        </span>
+
+                    </a>
+
+                {% endif %}
+
+
+                <a
+                    href="#contact"
+                    class="btn btn-outline"
+                >
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <span>
+                        Me contacter
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- Location -->
+
+            <div class="hero-meta reveal reveal-delay-5">
+
+                <div class="meta-line">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>
+                        {{ profile.city }} · {{ profile.country }}
+                    </span>
+
+                </div>
+
+
+                <div class="meta-line availability">
+
+                    <span class="availability-dot"></span>
+
+                    <span>
+                        {{ profile.availability }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Social links -->
+
+            <div class="hero-socials reveal reveal-delay-6">
+
+                {% if profile.linkedin %}
+
+                    <a
+                        href="{{ profile.linkedin }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                {% endif %}
+
+
+                {% if profile.facebook %}
+
+                    <a
+                        href="{{ profile.facebook }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                {% endif %}
+
+
+                <a
+                    href="#"
+                    aria-label="TikTok"
+                >
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+
+                <a
+                    href="#"
+                    aria-label="Instagram"
+                >
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =============================================
+             RIGHT SIDE
+        ============================================== -->
+
+        <div class="hero-visual reveal reveal-delay-3">
+
+            <div class="portrait-glow"></div>
+
+
+            <div class="portrait-shape"></div>
+
+
+            {% if profile.photo %}
+
+                <div class="portrait-wrapper">
+
+                    <img
+                        src="{{ profile.photo.url }}"
+                        alt="Portrait professionnel de {{ profile.first_name }} {{ profile.last_name }}"
+                        class="portrait-image"
+                    >
+
+                </div>
+
+            {% else %}
+
+                <div class="portrait-placeholder">
+
+                    <i class="fa-regular fa-user"></i>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Signature card -->
+
+            <div class="signature-card">
+
+                <div class="signature">
+                    Paul TAFEM
+                </div>
+
+                <div class="signature-line"></div>
+
+                <div class="signature-description">
+
+                    Communication · Marketing ·
+                    Publicité
+
+                </div>
+
+            </div>
+
+
+            <!-- Professional role card -->
+
+            <div class="role-card">
+
+                {% if profile.photo %}
+
+                    <img
+                        src="{{ profile.photo.url }}"
+                        alt=""
+                        class="role-card-photo"
+                    >
+
+                {% endif %}
+
+                <div class="role-card-content">
+
+                    <strong>
+                        Responsable Communication & Marketing
+                    </strong>
+
+                    <span>
+                        <i class="fa-regular fa-user"></i>
+                        YSEM
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Scroll -->
+
+    <div class="scroll-indicator">
+
+        <span class="mouse-icon">
+
+            <span></span>
+
+        </span>
+
+        <span>
+            SCROLL
+        </span>
+
+        <i class="fa-solid fa-chevron-down"></i>
+
+    </div>
+
+</section>
+
+
+
+</main>
+
+{% endblock %}
