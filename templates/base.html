@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -7,10 +8,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta
         name="description"
@@ -38,20 +36,35 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     >
 
-    <!-- Portfolio CSS -->
-    <link
-        rel="stylesheet"
-        href="{% static 'css/style.css' %}"
-    >
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
 </head>
 
 <body>
 
+    <!-- Navigation commune à toutes les pages -->
+    {% include "navbar.html" %}
+
+    <!-- Contenu spécifique à chaque page -->
     {% block content %}
     {% endblock %}
 
+    <!-- Footer commun à toutes les pages -->
+    {% include "footer.html" %}
 
+    <!-- Bouton flottant haut / bas -->
+    <button
+        type="button"
+        id="page-navigation-arrow"
+        class="page-navigation-arrow"
+        aria-label="Aller en bas de la page"
+        title="Aller en bas de la page"
+    >
+        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+    </button>
+
+    <!-- JavaScript principal -->
     <script src="{% static 'js/script.js' %}"></script>
 
 </body>

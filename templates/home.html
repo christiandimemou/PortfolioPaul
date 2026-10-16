@@ -10,103 +10,7 @@
 
 {% block content %}
 
-<!-- =====================================================
-     NAVIGATION
-====================================================== -->
 
-<header class="site-header">
-
-    <div class="container nav-container">
-
-        <a href="#accueil" class="brand">
-
-            <span class="brand-mark">
-                PT
-            </span>
-
-            <span class="brand-separator"></span>
-
-            <span class="brand-name">
-                PAUL <strong>TAFEM</strong>
-            </span>
-
-        </a>
-
-
-        <nav class="main-navigation">
-
-            <a href="#accueil" class="nav-link active">
-                Accueil
-            </a>
-
-            <a href="#apropos" class="nav-link">
-                À propos
-            </a>
-
-            <a href="#experience" class="nav-link">
-                Expérience
-            </a>
-
-            <a href="#expertise" class="nav-link">
-                Expertise
-            </a>
-
-            <a href="#services" class="nav-link">
-                Services
-            </a>
-
-            <a href="#projets" class="nav-link">
-                Projets
-            </a>
-
-            <a href="#parcours" class="nav-link">
-                Parcours
-            </a>
-
-            <a href="#contact" class="nav-link">
-                Me contacter
-            </a>
-
-        </nav>
-
-
-        <div class="nav-actions">
-
-            <button
-                type="button"
-                class="theme-toggle"
-                aria-label="Changer le thème"
-            >
-                <i class="fa-regular fa-sun"></i>
-            </button>
-
-            {% if profile.cv %}
-
-                <a
-                    href="{{ profile.cv.url }}"
-                    class="nav-cv-button"
-                    download
-                >
-                    Télécharger CV
-                    <i class="fa-solid fa-arrow-down"></i>
-                </a>
-
-            {% endif %}
-
-        </div>
-
-
-        <button
-            class="mobile-menu-button"
-            type="button"
-            aria-label="Ouvrir le menu"
-        >
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-    </div>
-
-</header>
 
 
 <!-- =====================================================
@@ -301,8 +205,7 @@
 
         <div class="hero-visual reveal reveal-delay-3">
 
-            <div class="portrait-glow"></div>
-
+           
 
             <div class="portrait-shape"></div>
 

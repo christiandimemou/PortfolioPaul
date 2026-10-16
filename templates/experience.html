@@ -1,0 +1,419 @@
+
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+Expérience professionnelle | Paul TAFEM
+{% endblock %}
+
+{% block content %}
+
+<main class="experience-page">
+
+    <!-- EN-TÊTE DE LA PAGE -->
+    <section class="experience-hero">
+        <div class="experience-container">
+
+            <div class="experience-eyebrow">
+                <span class="experience-eyebrow-line"></span>
+                <span>PARCOURS PROFESSIONNEL</span>
+            </div>
+
+            <h1>
+                Des expériences qui
+                <span>donnent du sens</span>
+                à l'action.
+            </h1>
+
+            <p class="experience-hero-description">
+                De la communication stratégique à l'audit interne,
+                en passant par l'enseignement et l'entrepreneuriat,
+                un parcours construit autour de la stratégie, de la
+                rigueur et de la recherche de résultats.
+            </p>
+
+            <div class="experience-hero-actions">
+                <a href="#experience-timeline" class="experience-button experience-button-primary">
+                    Découvrir mon parcours
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+
+                <a href="{% url 'home' %}#contact" class="experience-button experience-button-secondary">
+                    Me contacter
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <div class="experience-hero-note">
+                <span class="experience-note-dot"></span>
+                Communication · Marketing · Audit · Transmission
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="experience-intro">
+        <div class="experience-container experience-intro-grid">
+
+            <div class="experience-intro-heading">
+                <span class="experience-section-label">MON PARCOURS</span>
+                <h2>
+                    Plusieurs univers.
+                    <span>Une même exigence.</span>
+                </h2>
+            </div>
+
+            <div class="experience-intro-text">
+                <p>
+                    Mon parcours professionnel s'inscrit à la rencontre
+                    de la créativité, de la stratégie, de l'analyse et
+                    de l'action. Chaque expérience contribue à enrichir
+                    ma compréhension des organisations et de leurs enjeux.
+                </p>
+
+                <p>
+                    La communication et le marketing me permettent de
+                    travailler sur la visibilité, les messages et la
+                    valorisation des initiatives. L'audit interne apporte
+                    une dimension complémentaire fondée sur la méthode,
+                    le contrôle et la rigueur. L'enseignement, quant à lui,
+                    prolonge cette démarche par le partage des connaissances.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CHRONOLOGIE DES EXPÉRIENCES -->
+    <section class="experience-timeline-section" id="experience-timeline">
+        <div class="experience-container">
+
+            <div class="experience-section-heading">
+                <span class="experience-section-label">EXPÉRIENCE PROFESSIONNELLE</span>
+                <h2>Mon parcours en <span>action</span></h2>
+                <p>
+                    Des responsabilités complémentaires au service
+                    de la communication, de la performance et du développement.
+                </p>
+            </div>
+
+
+            <div class="experience-timeline">
+
+
+                <!-- EXPÉRIENCE 1 : YSEM -->
+                <article class="experience-item">
+                    <div class="experience-timeline-marker">
+                        <span></span>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-card-top">
+                            <div class="experience-company-icon">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+
+                            <span class="experience-index">01</span>
+                        </div>
+
+                        <div class="experience-card-content">
+                            <div class="experience-meta">
+                                <span class="experience-status">
+                                    <span></span>
+                                    Fonction professionnelle
+                                </span>
+                                <span class="experience-domain">Communication & marketing</span>
+                            </div>
+
+                            <h3>Responsable Communication & Marketing</h3>
+
+                            <div class="experience-company">
+                                <i class="fa-solid fa-building-columns"></i>
+                                YSEM
+                            </div>
+
+                            <p class="experience-description">
+                                Contribution au pilotage de la communication
+                                et du marketing de l'établissement, avec une
+                                attention particulière portée à son image,
+                                à sa visibilité et à la valorisation de ses
+                                activités et initiatives.
+                            </p>
+
+                            <h4>Domaines d'intervention</h4>
+
+                            <div class="experience-tags">
+                                <span>Communication institutionnelle</span>
+                                <span>Stratégie marketing</span>
+                                <span>Visibilité de l'établissement</span>
+                                <span>Campagnes de communication</span>
+                                <span>Événementiel</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- EXPÉRIENCE 2 : ENSEIGNEMENT -->
+                <article class="experience-item">
+                    <div class="experience-timeline-marker">
+                        <span></span>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-card-top">
+                            <div class="experience-company-icon">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+
+                            <span class="experience-index">02</span>
+                        </div>
+
+                        <div class="experience-card-content">
+                            <div class="experience-meta">
+                                <span class="experience-status">
+                                    <span></span>
+                                    Transmission des savoirs
+                                </span>
+                                <span class="experience-domain">Enseignement</span>
+                            </div>
+
+                            <h3>Enseignant</h3>
+
+                            <div class="experience-company">
+                                <i class="fa-solid fa-building-columns"></i>
+                                YSEM
+                            </div>
+
+                            <p class="experience-description">
+                                Transmission de connaissances et accompagnement
+                                des apprenants dans l'acquisition de compétences.
+                                Cette expérience s'inscrit dans une démarche
+                                pédagogique axée sur la compréhension des notions,
+                                leur structuration et leur mise en pratique.
+                            </p>
+
+                            <h4>Domaines d'intervention</h4>
+
+                            <div class="experience-tags">
+                                <span>Préparation des enseignements</span>
+                                <span>Transmission des connaissances</span>
+                                <span>Accompagnement pédagogique</span>
+                                <span>Communication</span>
+                                <span>Marketing</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- EXPÉRIENCE 3 : BANGE BANK -->
+                <article class="experience-item">
+                    <div class="experience-timeline-marker">
+                        <span></span>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-card-top">
+                            <div class="experience-company-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+
+                            <span class="experience-index">03</span>
+                        </div>
+
+                        <div class="experience-card-content">
+                            <div class="experience-meta">
+                                <span class="experience-status">
+                                    <span></span>
+                                    Fonction de contrôle
+                                </span>
+                                <span class="experience-domain">Audit interne</span>
+                            </div>
+
+                            <h3>Auditeur interne</h3>
+
+                            <div class="experience-company">
+                                <i class="fa-solid fa-building-columns"></i>
+                                BANGE BANK Cameroun
+                            </div>
+
+                            <p class="experience-description">
+                                Une expérience qui renforce une approche
+                                professionnelle fondée sur l'analyse,
+                                la méthode, la maîtrise des procédures et
+                                l'attention portée aux mécanismes de contrôle
+                                au sein d'une organisation.
+                            </p>
+
+                            <h4>Compétences mobilisées</h4>
+
+                            <div class="experience-tags">
+                                <span>Analyse</span>
+                                <span>Rigueur professionnelle</span>
+                                <span>Contrôle interne</span>
+                                <span>Respect des procédures</span>
+                                <span>Esprit critique</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- EXPÉRIENCE 4 : LIGHT SERVICE -->
+                <article class="experience-item">
+                    <div class="experience-timeline-marker">
+                        <span></span>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-card-top">
+                            <div class="experience-company-icon">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+
+                            <span class="experience-index">04</span>
+                        </div>
+
+                        <div class="experience-card-content">
+                            <div class="experience-meta">
+                                <span class="experience-status">
+                                    <span></span>
+                                    Initiative entrepreneuriale
+                                </span>
+                                <span class="experience-domain">Entrepreneuriat</span>
+                            </div>
+
+                            <h3>Fondateur</h3>
+
+                            <div class="experience-company">
+                                <i class="fa-solid fa-briefcase"></i>
+                                Light Service
+                            </div>
+
+                            <p class="experience-description">
+                                Une expérience entrepreneuriale qui s'inscrit
+                                dans une démarche d'initiative, de conception
+                                de solutions et de valorisation de projets.
+                                Elle complète le parcours par une perspective
+                                orientée vers l'action et le développement
+                                d'activités.
+                            </p>
+
+                            <h4>Dimensions entrepreneuriales</h4>
+
+                            <div class="experience-tags">
+                                <span>Initiative</span>
+                                <span>Gestion de projet</span>
+                                <span>Organisation</span>
+                                <span>Développement d'activités</span>
+                                <span>Vision stratégique</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- VALEUR AJOUTÉE -->
+    <section class="experience-value-section">
+        <div class="experience-container">
+
+            <div class="experience-section-heading">
+                <span class="experience-section-label">MA VALEUR AJOUTÉE</span>
+                <h2>La force d'un profil <span>transversal</span></h2>
+                <p>
+                    Des compétences complémentaires pour comprendre les enjeux
+                    et agir avec méthode.
+                </p>
+            </div>
+
+            <div class="experience-value-grid">
+
+                <article class="experience-value-card">
+                    <div class="experience-value-icon">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3>Vision stratégique</h3>
+                    <p>
+                        Comprendre les objectifs d'une organisation et
+                        contribuer à structurer ses actions de communication
+                        et de marketing.
+                    </p>
+                </article>
+
+                <article class="experience-value-card">
+                    <div class="experience-value-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Culture de l'analyse</h3>
+                    <p>
+                        Aborder les situations avec méthode, recul et
+                        attention aux processus, aux informations et
+                        aux objectifs poursuivis.
+                    </p>
+                </article>
+
+                <article class="experience-value-card">
+                    <div class="experience-value-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3>Transmission & collaboration</h3>
+                    <p>
+                        Expliquer, partager les connaissances et contribuer
+                        à une dynamique collective autour d'objectifs communs.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- APPEL À L'ACTION -->
+    <section class="experience-cta-section">
+        <div class="experience-container">
+            <div class="experience-cta">
+
+                <div class="experience-cta-content">
+                    <span class="experience-section-label">
+                        ET SI NOUS COLLABORIONS ?
+                    </span>
+
+                    <h2>
+                        Transformons les idées
+                        en <span>actions concrètes.</span>
+                    </h2>
+
+                    <p>
+                        Vous avez un projet, une mission ou une opportunité
+                        professionnelle à partager ? Échangeons autour
+                        de vos objectifs.
+                    </p>
+                </div>
+
+                <div class="experience-cta-actions">
+                    <a href="{% url 'home' %}#contact" class="experience-button experience-button-primary">
+                        Me contacter
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'about' %}" class="experience-button experience-button-secondary">
+                        Découvrir mon profil
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

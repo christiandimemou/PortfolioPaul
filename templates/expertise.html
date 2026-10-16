@@ -1,0 +1,583 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Expertise | Paul TAFEM — Communication, Marketing & Digital
+{% endblock %}
+
+{% block content %}
+
+<main class="expertise-page">
+
+    <!-- =================================================
+         HERO
+    ================================================== -->
+    <section class="expertise-hero">
+        <div class="expertise-container">
+
+            <div class="expertise-eyebrow">
+                <span class="expertise-eyebrow-line"></span>
+                MES DOMAINES DE COMPÉTENCE
+            </div>
+
+            <h1>
+                Des compétences au service
+                <span>des idées et des résultats.</span>
+            </h1>
+
+            <p class="expertise-hero-description">
+                Communication, marketing, publicité et outils digitaux :
+                je mobilise une approche à la fois stratégique, créative
+                et analytique pour accompagner les organisations dans
+                leurs projets et leurs ambitions.
+            </p>
+
+            <div class="expertise-hero-actions">
+                <a href="#expertise-domaines"
+                   class="expertise-button expertise-button-primary">
+                    Explorer mes expertises
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+
+                <a href="{% url 'home' %}#contact"
+                   class="expertise-button expertise-button-secondary">
+                    Discutons de votre projet
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <div class="expertise-hero-signature">
+                <span class="expertise-signature-dot"></span>
+                <span>Stratégie</span>
+                <span class="expertise-signature-separator">/</span>
+                <span>Créativité</span>
+                <span class="expertise-signature-separator">/</span>
+                <span>Analyse</span>
+                <span class="expertise-signature-separator">/</span>
+                <span>Digital</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =================================================
+         INTRODUCTION
+    ================================================== -->
+    <section class="expertise-intro">
+        <div class="expertise-container expertise-intro-grid">
+
+            <div class="expertise-intro-heading">
+                <span class="expertise-section-label">MON APPROCHE</span>
+
+                <h2>
+                    Comprendre.
+                    <span>Concevoir.</span>
+                    Agir.
+                </h2>
+            </div>
+
+            <div class="expertise-intro-content">
+                <p>
+                    Une expertise ne se limite pas à la maîtrise d'un outil
+                    ou d'une technique. Elle consiste aussi à comprendre
+                    un besoin, à définir une direction cohérente et à choisir
+                    les moyens adaptés pour atteindre un objectif.
+                </p>
+
+                <p>
+                    Mon approche associe la réflexion stratégique,
+                    la conception de messages, la valorisation des marques
+                    et l'utilisation des outils numériques. Elle s'enrichit
+                    également d'une culture de l'analyse, de l'organisation
+                    et de la transmission des connaissances.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =================================================
+         DOMAINES D'EXPERTISE
+    ================================================== -->
+    <section class="expertise-domains-section" id="expertise-domaines">
+        <div class="expertise-container">
+
+            <div class="expertise-section-heading">
+                <span class="expertise-section-label">
+                    MES DOMAINES DE COMPÉTENCE
+                </span>
+
+                <h2>
+                    Six domaines,
+                    <span>une vision globale.</span>
+                </h2>
+
+                <p>
+                    Des compétences complémentaires pour accompagner
+                    les organisations de la réflexion stratégique
+                    jusqu'à la mise en œuvre de leurs actions.
+                </p>
+            </div>
+
+
+            <div class="expertise-domains-grid">
+
+                <!-- 01 : COMMUNICATION STRATÉGIQUE -->
+                <article class="expertise-domain-card">
+                    <div class="expertise-card-top">
+                        <div class="expertise-domain-icon">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <span class="expertise-domain-number">01</span>
+                    </div>
+
+                    <span class="expertise-card-category">
+                        STRATÉGIE & POSITIONNEMENT
+                    </span>
+
+                    <h3>Communication stratégique</h3>
+
+                    <p>
+                        Structurer la communication d'une organisation,
+                        clarifier ses messages et renforcer la cohérence
+                        de son image auprès de ses publics.
+                    </p>
+
+                    <div class="expertise-skill-list">
+                        <span>Stratégie de communication</span>
+                        <span>Communication institutionnelle</span>
+                        <span>Plan de communication</span>
+                        <span>Image de marque</span>
+                        <span>Communication organisationnelle</span>
+                    </div>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="expertise-card-link">
+                        Parlons de votre stratégie
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+
+                <!-- 02 : PUBLICITÉ -->
+                <article class="expertise-domain-card">
+                    <div class="expertise-card-top">
+                        <div class="expertise-domain-icon">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <span class="expertise-domain-number">02</span>
+                    </div>
+
+                    <span class="expertise-card-category">
+                        CRÉATION & CAMPAGNES
+                    </span>
+
+                    <h3>Publicité & campagnes</h3>
+
+                    <p>
+                        Concevoir des messages et des actions publicitaires
+                        cohérents avec les objectifs de communication,
+                        les publics visés et le positionnement recherché.
+                    </p>
+
+                    <div class="expertise-skill-list">
+                        <span>Conception de campagnes</span>
+                        <span>Messages publicitaires</span>
+                        <span>Brief créatif</span>
+                        <span>Supports de communication</span>
+                        <span>Valorisation d'offres</span>
+                    </div>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="expertise-card-link">
+                        Développons votre campagne
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+
+                <!-- 03 : MARKETING DIGITAL -->
+                <article class="expertise-domain-card">
+                    <div class="expertise-card-top">
+                        <div class="expertise-domain-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <span class="expertise-domain-number">03</span>
+                    </div>
+
+                    <span class="expertise-card-category">
+                        VISIBILITÉ & PERFORMANCE
+                    </span>
+
+                    <h3>Marketing digital</h3>
+
+                    <p>
+                        Organiser la présence numérique d'une marque,
+                        développer ses contenus et contribuer à la
+                        visibilité de ses activités sur les canaux digitaux.
+                    </p>
+
+                    <div class="expertise-skill-list">
+                        <span>Marketing digital</span>
+                        <span>Réseaux sociaux</span>
+                        <span>Calendrier éditorial</span>
+                        <span>Référencement naturel — SEO</span>
+                        <span>E-mail marketing</span>
+                    </div>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="expertise-card-link">
+                        Développons votre visibilité
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+
+                <!-- 04 : ÉVÉNEMENTIEL -->
+                <article class="expertise-domain-card">
+                    <div class="expertise-card-top">
+                        <div class="expertise-domain-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <span class="expertise-domain-number">04</span>
+                    </div>
+
+                    <span class="expertise-card-category">
+                        MOBILISATION & ACTIVATION
+                    </span>
+
+                    <h3>Événementiel & activation</h3>
+
+                    <p>
+                        Contribuer à la conception et à l'organisation
+                        d'événements qui favorisent la visibilité,
+                        l'engagement des publics et la valorisation
+                        d'une organisation ou d'un projet.
+                    </p>
+
+                    <div class="expertise-skill-list">
+                        <span>Conception événementielle</span>
+                        <span>Coordination des activités</span>
+                        <span>Communication événementielle</span>
+                        <span>Promotion d'événements</span>
+                        <span>Mobilisation des publics</span>
+                    </div>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="expertise-card-link">
+                        Construisons votre événement
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+
+                <!-- 05 : CONTENUS -->
+                <article class="expertise-domain-card">
+                    <div class="expertise-card-top">
+                        <div class="expertise-domain-icon">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <span class="expertise-domain-number">05</span>
+                    </div>
+
+                    <span class="expertise-card-category">
+                        ÉDITORIAL & CRÉATIVITÉ
+                    </span>
+
+                    <h3>Création de contenus</h3>
+
+                    <p>
+                        Transformer les idées et les informations
+                        en contenus clairs, structurés et adaptés
+                        aux objectifs de communication ainsi qu'aux
+                        publics auxquels ils s'adressent.
+                    </p>
+
+                    <div class="expertise-skill-list">
+                        <span>Rédaction de contenus</span>
+                        <span>Storytelling</span>
+                        <span>Contenus institutionnels</span>
+                        <span>Publications digitales</span>
+                        <span>Structuration des messages</span>
+                    </div>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="expertise-card-link">
+                        Donnons forme à vos idées
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+
+                <!-- 06 : WEB ET OUTILS DIGITAUX -->
+                <article class="expertise-domain-card">
+                    <div class="expertise-card-top">
+                        <div class="expertise-domain-icon">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <span class="expertise-domain-number">06</span>
+                    </div>
+
+                    <span class="expertise-card-category">
+                        WEB & ENVIRONNEMENT NUMÉRIQUE
+                    </span>
+
+                    <h3>Web & outils digitaux</h3>
+
+                    <p>
+                        Comprendre et mobiliser des outils numériques
+                        pour soutenir la présence en ligne, la diffusion
+                        des contenus et les besoins de communication
+                        d'une organisation.
+                    </p>
+
+                    <div class="expertise-skill-list">
+                        <span>WordPress</span>
+                        <span>WooCommerce</span>
+                        <span>HTML & CSS</span>
+                        <span>PHP & MySQL</span>
+                        <span>SEO</span>
+                        <span>Mailchimp</span>
+                    </div>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="expertise-card-link">
+                        Parlons de votre projet digital
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =================================================
+         COMPÉTENCES TRANSVERSALES
+    ================================================== -->
+    <section class="expertise-transversal-section">
+        <div class="expertise-container">
+
+            <div class="expertise-transversal-grid">
+
+                <div class="expertise-transversal-intro">
+                    <span class="expertise-section-label">
+                        AU-DELÀ DES SPÉCIALITÉS
+                    </span>
+
+                    <h2>
+                        Une méthode de travail
+                        <span>qui fait la différence.</span>
+                    </h2>
+
+                    <p>
+                        Les compétences techniques prennent toute leur
+                        valeur lorsqu'elles s'accompagnent d'une bonne
+                        compréhension des enjeux, d'une organisation
+                        rigoureuse et d'une capacité à travailler avec
+                        différents interlocuteurs.
+                    </p>
+
+                    <a href="{% url 'about' %}"
+                       class="expertise-card-link">
+                        En savoir plus sur mon profil
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="expertise-transversal-list">
+
+                    <div class="expertise-transversal-item">
+                        <div class="expertise-transversal-icon">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+
+                        <div>
+                            <h3>Analyse & esprit critique</h3>
+                            <p>
+                                Examiner les besoins, structurer
+                                l'information et prendre du recul
+                                avant d'agir.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="expertise-transversal-item">
+                        <div class="expertise-transversal-icon">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+
+                        <div>
+                            <h3>Organisation & méthode</h3>
+                            <p>
+                                Structurer les étapes d'un projet,
+                                coordonner les actions et suivre
+                                les objectifs définis.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="expertise-transversal-item">
+                        <div class="expertise-transversal-icon">
+                            <i class="fa-solid fa-people-arrows-left-right"></i>
+                        </div>
+
+                        <div>
+                            <h3>Communication & collaboration</h3>
+                            <p>
+                                Adapter les messages, faciliter
+                                les échanges et contribuer au travail
+                                collectif.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="expertise-transversal-item">
+                        <div class="expertise-transversal-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div>
+                            <h3>Pédagogie & transmission</h3>
+                            <p>
+                                Structurer les connaissances et
+                                rendre les notions accessibles
+                                pour favoriser leur compréhension.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =================================================
+         OUTILS NUMÉRIQUES
+    ================================================== -->
+    <section class="expertise-tools-section">
+        <div class="expertise-container">
+
+            <div class="expertise-section-heading">
+                <span class="expertise-section-label">
+                    ENVIRONNEMENT NUMÉRIQUE
+                </span>
+
+                <h2>
+                    Des outils pour
+                    <span>passer à l'action.</span>
+                </h2>
+
+                <p>
+                    Un ensemble d'outils et de technologies utiles
+                    à la création de contenus, à la présence numérique
+                    et à la gestion des activités digitales.
+                </p>
+            </div>
+
+            <div class="expertise-tools-grid">
+
+                <div class="expertise-tool">
+                    <i class="fa-brands fa-wordpress"></i>
+                    <span>WordPress</span>
+                </div>
+
+                <div class="expertise-tool">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>WooCommerce</span>
+                </div>
+
+                <div class="expertise-tool">
+                    <i class="fa-brands fa-html5"></i>
+                    <span>HTML</span>
+                </div>
+
+                <div class="expertise-tool">
+                    <i class="fa-brands fa-css3-alt"></i>
+                    <span>CSS</span>
+                </div>
+
+                <div class="expertise-tool">
+                    <i class="fa-brands fa-php"></i>
+                    <span>PHP</span>
+                </div>
+
+                <div class="expertise-tool">
+                    <i class="fa-solid fa-database"></i>
+                    <span>MySQL</span>
+                </div>
+
+                <div class="expertise-tool">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>SEO</span>
+                </div>
+
+                <div class="expertise-tool">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Mailchimp</span>
+                </div>
+
+            </div>
+
+            <p class="expertise-tools-note">
+                Les outils présentés correspondent aux technologies
+                et plateformes mobilisées dans mon environnement
+                de travail. Leur niveau de maîtrise pourra être précisé
+                en fonction des projets et des usages.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- =================================================
+         APPEL À L'ACTION
+    ================================================== -->
+    <section class="expertise-cta-section">
+        <div class="expertise-container">
+
+            <div class="expertise-cta">
+
+                <div class="expertise-cta-content">
+                    <span class="expertise-section-label">
+                        DONNONS VIE À VOS PROJETS
+                    </span>
+
+                    <h2>
+                        Votre prochain projet mérite
+                        <span>une stratégie claire.</span>
+                    </h2>
+
+                    <p>
+                        Parlons de vos objectifs, de vos besoins et
+                        des solutions qui pourraient donner une nouvelle
+                        dimension à votre communication.
+                    </p>
+                </div>
+
+                <div class="expertise-cta-actions">
+                    <a href="{% url 'home' %}#contact"
+                       class="expertise-button expertise-button-primary">
+                        Me contacter
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'experience' %}"
+                       class="expertise-button expertise-button-secondary">
+                        Découvrir mon expérience
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

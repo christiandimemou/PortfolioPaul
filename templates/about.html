@@ -1,0 +1,484 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    À propos | Paul TAFEM — Communication, Marketing et Publicité
+{% endblock %}
+
+{% block content %}
+
+<main class="about-page">
+
+    <!-- INTRODUCTION -->
+    <section class="about-hero">
+
+        <div class="about-hero-glow"></div>
+
+        <div class="container about-hero-grid">
+
+            <div class="about-intro">
+
+                <div class="about-eyebrow">
+                    <span class="about-eyebrow-line"></span>
+                    <span>À PROPOS DE MOI</span>
+                </div>
+
+                <h1 class="about-title">
+                    Créer avec vision.
+                    <span>Analyser avec méthode.</span>
+                    Agir avec impact.
+                </h1>
+
+                <p class="about-lead">
+                    Je suis
+                    <strong>
+                        {% if profile %}
+                            {{ profile.first_name }} {{ profile.last_name }}
+                        {% else %}
+                            Paul TAFEM
+                        {% endif %}
+                    </strong>,
+                    professionnel de la communication des organisations,
+                    du marketing et de la publicité.
+                </p>
+
+                <p class="about-description">
+                    Mon approche associe créativité, réflexion stratégique
+                    et rigueur analytique pour concevoir des messages,
+                    des campagnes et des expériences qui répondent aux
+                    objectifs des organisations.
+                </p>
+
+                <div class="about-actions">
+                    <a href="{% url 'home' %}#experience"
+                       class="about-button about-button-primary">
+                        Découvrir mon expérience
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="about-button about-button-secondary">
+                        Échanger avec moi
+                        <i class="fa-regular fa-envelope"></i>
+                    </a>
+                </div>
+
+                <div class="about-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>
+                        {% if profile %}
+                            {{ profile.city }} · {{ profile.country }}
+                        {% else %}
+                            Yaoundé · Cameroun
+                        {% endif %}
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO -->
+            <div class="about-portrait-column">
+
+                <div class="about-portrait-decoration"></div>
+
+                {% if profile and profile.photo %}
+
+                    <div class="about-portrait-frame">
+                        <img
+                            src="{{ profile.photo.url }}"
+                            alt="Portrait professionnel de {{ profile.first_name }} {{ profile.last_name }}"
+                            class="about-portrait-image"
+                        >
+                    </div>
+
+                {% else %}
+
+                    <div class="about-portrait-fallback">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Photo professionnelle</span>
+                    </div>
+
+                {% endif %}
+
+                <div class="about-portrait-caption">
+                    <span class="about-caption-dot"></span>
+                    <div>
+                        <strong>Communication · Marketing · Publicité</strong>
+                        <span>Une approche transversale et structurée</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRÉSENTATION -->
+    <section class="about-story section-padding">
+
+        <div class="container">
+
+            <div class="about-section-heading">
+                <div class="about-eyebrow">
+                    <span class="about-eyebrow-line"></span>
+                    <span>MON APPROCHE</span>
+                </div>
+
+                <h2>
+                    Une vision créative,
+                    <span>une méthode rigoureuse.</span>
+                </h2>
+
+                <p>
+                    Pour moi, une communication efficace ne repose pas
+                    uniquement sur une belle idée. Elle exige aussi une
+                    compréhension du contexte, une stratégie claire,
+                    une exécution cohérente et une capacité à analyser
+                    les résultats.
+                </p>
+            </div>
+
+
+            <div class="about-principles-grid">
+
+                <article class="about-principle-card">
+                    <div class="about-principle-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <span class="about-card-number">01</span>
+
+                    <h3>Penser stratégiquement</h3>
+
+                    <p>
+                        Comprendre les objectifs, les publics et les enjeux
+                        avant de définir les messages, les canaux et les
+                        actions à mettre en œuvre.
+                    </p>
+                </article>
+
+
+                <article class="about-principle-card">
+                    <div class="about-principle-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <span class="about-card-number">02</span>
+
+                    <h3>Créer avec intention</h3>
+
+                    <p>
+                        Développer des contenus, des campagnes et des
+                        expériences de marque cohérents avec l'identité
+                        et les ambitions de chaque organisation.
+                    </p>
+                </article>
+
+
+                <article class="about-principle-card">
+                    <div class="about-principle-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <span class="about-card-number">03</span>
+
+                    <h3>Agir avec méthode</h3>
+
+                    <p>
+                        Organiser les actions, structurer les projets,
+                        porter attention aux détails et inscrire le travail
+                        dans une logique de qualité et d'amélioration.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOUBLE CULTURE -->
+    <section class="about-duality section-padding">
+
+        <div class="container about-duality-grid">
+
+            <div class="about-duality-heading">
+
+                <div class="about-eyebrow">
+                    <span class="about-eyebrow-line"></span>
+                    <span>CE QUI ME DISTINGUE</span>
+                </div>
+
+                <h2>
+                    La créativité
+                    <span>rencontre l'analyse.</span>
+                </h2>
+
+                <p>
+                    Mon parcours réunit des univers complémentaires :
+                    la communication et le marketing, d'une part,
+                    l'audit interne et la pédagogie, d'autre part.
+                    Cette diversité nourrit ma manière d'aborder
+                    les projets et de travailler avec les équipes.
+                </p>
+
+            </div>
+
+
+            <div class="about-duality-cards">
+
+                <article class="about-duality-card">
+                    <div class="about-duality-card-top">
+                        <span class="about-duality-icon">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </span>
+                        <span class="about-duality-label">DIMENSION CRÉATIVE</span>
+                    </div>
+
+                    <h3>Imaginer et communiquer</h3>
+
+                    <p>
+                        Stratégie de communication, publicité, marketing
+                        digital, création de contenus, événementiel et
+                        valorisation de l'identité des organisations.
+                    </p>
+
+                    <a href="{% url 'home' %}#expertise">
+                        Explorer mes expertises
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+
+                <article class="about-duality-card">
+                    <div class="about-duality-card-top">
+                        <span class="about-duality-icon">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </span>
+                        <span class="about-duality-label">DIMENSION ANALYTIQUE</span>
+                    </div>
+
+                    <h3>Examiner et structurer</h3>
+
+                    <p>
+                        Mon expérience en audit interne chez BANGE BANK
+                        Cameroun apporte une autre perspective :
+                        attention aux procédures, analyse des situations,
+                        contrôle et rigueur professionnelle.
+                    </p>
+
+                    <a href="{% url 'home' %}#experience">
+                        Découvrir mon parcours professionnel
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOMAINES -->
+    <section class="about-domains section-padding">
+
+        <div class="container">
+
+            <div class="about-section-heading about-section-heading-centered">
+
+                <div class="about-eyebrow">
+                    <span class="about-eyebrow-line"></span>
+                    <span>MES UNIVERS PROFESSIONNELS</span>
+                    <span class="about-eyebrow-line"></span>
+                </div>
+
+                <h2>
+                    Des compétences
+                    <span>qui se complètent.</span>
+                </h2>
+
+                <p>
+                    Plusieurs domaines convergent dans mon approche
+                    professionnelle, de la réflexion stratégique à la
+                    mise en œuvre opérationnelle.
+                </p>
+
+            </div>
+
+
+            <div class="about-domains-grid">
+
+                <div class="about-domain-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Communication des organisations</span>
+                </div>
+
+                <div class="about-domain-item">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Publicité et campagnes</span>
+                </div>
+
+                <div class="about-domain-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Marketing et stratégie</span>
+                </div>
+
+                <div class="about-domain-item">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Digital et outils web</span>
+                </div>
+
+                <div class="about-domain-item">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>Événementiel et activation</span>
+                </div>
+
+                <div class="about-domain-item">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Enseignement et transmission</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FORMATION -->
+    <section class="about-formation section-padding">
+
+        <div class="container about-formation-grid">
+
+            <div class="about-formation-intro">
+
+                <div class="about-eyebrow">
+                    <span class="about-eyebrow-line"></span>
+                    <span>FORMATION & TRANSMISSION</span>
+                </div>
+
+                <h2>
+                    Apprendre,
+                    <span>transmettre et progresser.</span>
+                </h2>
+
+                <p>
+                    La formation et l'enseignement occupent une place
+                    importante dans mon parcours. Ils nourrissent ma
+                    capacité à structurer les idées, à expliquer des
+                    concepts et à rendre les messages accessibles.
+                </p>
+
+                <a href="{% url 'home' %}#parcours"
+                   class="about-text-link">
+                    Voir mon parcours complet
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="about-formation-list">
+
+                <article class="about-formation-item">
+                    <span class="about-formation-marker"></span>
+                    <div>
+                        <span class="about-formation-label">DIPLÔME</span>
+                        <h3>Master II Publicité & Marketing</h3>
+                        <p>
+                            Un socle de formation consacré à la
+                            communication commerciale, à la publicité
+                            et aux approches marketing.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article class="about-formation-item">
+                    <span class="about-formation-marker"></span>
+                    <div>
+                        <span class="about-formation-label">DIPLÔME</span>
+                        <h3>Licence professionnelle en Communication des Organisations</h3>
+                        <p>
+                            Une formation orientée vers la communication,
+                            les organisations et leurs publics.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article class="about-formation-item">
+                    <span class="about-formation-marker"></span>
+                    <div>
+                        <span class="about-formation-label">TRANSMISSION</span>
+                        <h3>Enseignement à YSEM</h3>
+                        <p>
+                            Une expérience qui permet de partager les
+                            connaissances, d'accompagner les apprenants
+                            et de contribuer à la transmission des savoirs.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA FINAL -->
+    <section class="about-cta-section">
+
+        <div class="container">
+
+            <div class="about-cta">
+
+                <div class="about-cta-content">
+
+                    <span class="about-cta-label">
+                        ET SI NOUS TRAVAILLIONS ENSEMBLE ?
+                    </span>
+
+                    <h2>
+                        Vous avez un projet,
+                        <span>une ambition ou une idée ?</span>
+                    </h2>
+
+                    <p>
+                        Échangeons autour de vos objectifs et des
+                        possibilités de collaboration.
+                    </p>
+
+                </div>
+
+                <div class="about-cta-actions">
+
+                    <a href="{% url 'home' %}#contact"
+                       class="about-button about-button-primary">
+                        Me contacter
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'home' %}#projets"
+                       class="about-button about-button-secondary">
+                        Voir mes projets
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

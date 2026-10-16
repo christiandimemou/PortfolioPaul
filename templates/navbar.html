@@ -1,0 +1,93 @@
+{% load static %}
+
+<header class="site-header">
+
+    <div class="container nav-container">
+
+        <a href="{% url 'home' %}#accueil" class="brand">
+
+            <span class="brand-mark">PT</span>
+            <span class="brand-separator"></span>
+
+            <span class="brand-name">
+                PAUL <strong>TAFEM</strong>
+            </span>
+
+        </a>
+
+
+        <nav class="main-navigation" id="main-navigation">
+
+            <a href="{% url 'home' %}#accueil" 
+                class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                Accueil
+            </a>
+
+            <a href="{% url 'about' %}" 
+                class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                À propos
+            </a>
+
+            <a href="{% url 'experience' %}" 
+                class="nav-link {% if request.resolver_match.url_name == 'experience' %}active{% endif %}">
+                Expérience
+            </a>
+            <a href="{% url 'expertise' %}" 
+                class="nav-link {% if request.resolver_match.url_name == 'expertise' %}active{% endif %}">
+                Expertise
+            </a>
+
+            <a href="{% url 'services' %}" 
+                class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}">
+                Services
+            </a>
+
+            <a href="{% url 'home' %}#projets" 
+                class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}">
+                Projets
+            </a>
+
+            <a href="{% url 'home' %}#parcours" 
+                class="nav-link">
+                Parcours
+            </a>
+
+            <a href="{% url 'home' %}#contact" 
+                class="nav-link">
+                Me contacter
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <button type="button"
+                    class="theme-toggle"
+                    aria-label="Changer le thème">
+                <i class="fa-regular fa-sun"></i>
+            </button>
+
+            {% if profile and profile.cv %}
+                <a href="{{ profile.cv.url }}"
+                   class="nav-cv-button"
+                   download>
+                    Télécharger CV
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            {% endif %}
+
+        </div>
+
+
+        <button class="mobile-menu-button"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+</header>
