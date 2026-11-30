@@ -1,7 +1,8 @@
-
-from django.shortcuts import render, get_object_or_404
+from django.contrib import messages
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Profile
-from .models import Project
+from .models import Project, JourneyItem, ProfessionalExperience
+from .forms import ContactForm
 
 
 def home(request):
@@ -24,14 +25,23 @@ def about(request):
     return render(request, "about.html", context)
 
 
+
 def experience(request):
-    profile = Profile.objects.first()
+
+    experiences = ProfessionalExperience.objects.filter(
+        is_active=True
+    )
 
     context = {
-        "profile": profile,
+        "experiences": experiences,
     }
 
-    return render(request, "experience.html", context)
+    return render(
+        request,
+        "experience.html",
+        context,
+    )
+
 
 
 
@@ -93,3 +103,43 @@ def project_detail(request, slug):
         "project_detail.html",
         {"project": project},
     )
+
+
+def parcours(request):
+    parcours_items = JourneyItem.objects.filter(is_active=True)
+    profile = Profile.objects.first()
+
+    context = {
+        "profile": profile,
+        "formations": parcours_items.filter(category="formation"),
+        "experiences": parcours_items.filter(category="experience"),
+        "engagements": parcours_items.filter(category="engagement"),
+        "certifications": parcours_items.filter(category="certification"),
+    }
+
+    return render(request, "parcours.html", context)
+
+
+def contact(request):
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Votre message a bien été enregistré. "
+                "Merci pour votre prise de contact !",
+            )
+            return redirect("contact")
+    else:
+        form = ContactForm()
+
+    return render(
+        request,
+        "contact.html",
+        {"form": form},
+    )
+
+
+

@@ -42,20 +42,24 @@
                 Services
             </a>
 
-            <a href="{% url 'home' %}#projets" 
+            <a href="{% url 'projects' %}" 
                 class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}">
                 Projets
             </a>
 
-            <a href="{% url 'home' %}#parcours" 
-                class="nav-link">
+            
+            <a href="{% url 'parcours' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'parcours' %}active{% endif %}">
                 Parcours
             </a>
 
-            <a href="{% url 'home' %}#contact" 
-                class="nav-link">
+
+            
+            <a href="{% url 'contact' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
                 Me contacter
             </a>
+
 
         </nav>
 

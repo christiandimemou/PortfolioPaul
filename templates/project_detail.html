@@ -1,0 +1,231 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} | Paul TAFEM{% endblock %}
+
+{% block content %}
+
+<main class="project-detail-page">
+
+    <!-- FIL D'ARIANE -->
+    <section class="project-detail-hero">
+        <div class="project-detail-container">
+
+            <nav class="project-breadcrumb" aria-label="Fil d’Ariane">
+                <a href="{% url 'home' %}">Accueil</a>
+                <span aria-hidden="true">/</span>
+                <a href="{% url 'projects' %}">Projets</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{{ project.title }}</span>
+            </nav>
+
+            <div class="project-detail-heading">
+
+                <span class="project-detail-eyebrow">
+                    <span></span>
+                    {{ project.get_category_display }}
+                </span>
+
+                <h1>{{ project.title }}</h1>
+
+                <p class="project-detail-intro">
+                    {{ project.short_description }}
+                </p>
+
+                <div class="project-detail-facts">
+
+                    {% if project.client %}
+                        <div class="project-detail-fact">
+                            <span class="project-fact-label">ORGANISATION</span>
+                            <strong>{{ project.client }}</strong>
+                        </div>
+                    {% endif %}
+
+                    {% if project.location %}
+                        <div class="project-detail-fact">
+                            <span class="project-fact-label">LIEU</span>
+                            <strong>{{ project.location }}</strong>
+                        </div>
+                    {% endif %}
+
+                    {% if project.start_year %}
+                        <div class="project-detail-fact">
+                            <span class="project-fact-label">PÉRIODE</span>
+                            <strong>
+                                {{ project.start_year }}
+                                {% if project.end_year %}
+                                    – {{ project.end_year }}
+                                {% endif %}
+                            </strong>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- IMAGE PRINCIPALE -->
+    <section class="project-detail-visual-section">
+        <div class="project-detail-container">
+
+            <figure class="project-detail-visual">
+                <img
+                    src="{{ project.image.url }}"
+                    alt="{{ project.title }}"
+                >
+                <figcaption>
+                    {{ project.title }}
+                </figcaption>
+            </figure>
+
+        </div>
+    </section>
+
+
+    <!-- PRÉSENTATION -->
+    <section class="project-detail-body-section">
+        <div class="project-detail-container">
+
+            <div class="project-detail-layout">
+
+                <article class="project-detail-main">
+
+                    <span class="project-detail-section-label">
+                        PRÉSENTATION DU PROJET
+                    </span>
+
+                    <h2>Le projet en quelques mots</h2>
+
+                    <div class="project-detail-richtext">
+                        {{ project.description|linebreaks }}
+                    </div>
+
+
+                    {% if project.objectives %}
+                        <div class="project-detail-content-block">
+                            <h2>Objectifs</h2>
+
+                            <div class="project-detail-richtext">
+                                {{ project.objectives|linebreaks }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+
+                    {% if project.achievements %}
+                        <div class="project-detail-content-block">
+                            <h2>Réalisations</h2>
+
+                            <div class="project-detail-richtext">
+                                {{ project.achievements|linebreaks }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+
+                    {% if project.results %}
+                        <div class="project-detail-content-block">
+                            <h2>Résultats et impact</h2>
+
+                            <div class="project-detail-richtext">
+                                {{ project.results|linebreaks }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                </article>
+
+
+                <!-- PANNEAU LATÉRAL -->
+                <aside class="project-detail-sidebar">
+
+                    <div class="project-detail-sidebar-card">
+
+                        <span class="project-detail-section-label">
+                            EN BREF
+                        </span>
+
+                        <h3>Informations clés</h3>
+
+                        <dl class="project-detail-info-list">
+
+                            <div>
+                                <dt>Catégorie</dt>
+                                <dd>{{ project.get_category_display }}</dd>
+                            </div>
+
+                            {% if project.client %}
+                                <div>
+                                    <dt>Organisation</dt>
+                                    <dd>{{ project.client }}</dd>
+                                </div>
+                            {% endif %}
+
+                            {% if project.location %}
+                                <div>
+                                    <dt>Lieu</dt>
+                                    <dd>{{ project.location }}</dd>
+                                </div>
+                            {% endif %}
+
+                            {% if project.start_year %}
+                                <div>
+                                    <dt>Période</dt>
+                                    <dd>
+                                        {{ project.start_year }}
+                                        {% if project.end_year %}
+                                            – {{ project.end_year }}
+                                        {% endif %}
+                                    </dd>
+                                </div>
+                            {% endif %}
+
+                        </dl>
+
+                        <a href="{% url 'projects' %}"
+                           class="project-back-button">
+                            <span aria-hidden="true">←</span>
+                            Retour aux projets
+                        </a>
+
+                    </div>
+
+                </aside>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="project-detail-contact-section">
+        <div class="project-detail-container">
+
+            <div class="project-detail-contact">
+                <span class="project-detail-section-label">
+                    ET SI NOUS ALLIONS PLUS LOIN ?
+                </span>
+
+                <h2>Parlons de votre prochain projet.</h2>
+
+                <p>
+                    Vous avez un besoin en communication, en marketing
+                    ou en stratégie digitale ? Échangeons sur vos objectifs.
+                </p>
+
+                <a href="{% url 'home' %}#contact"
+                   class="project-contact-button">
+                    Me contacter
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

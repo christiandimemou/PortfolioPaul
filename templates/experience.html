@@ -104,219 +104,92 @@ Expérience professionnelle | Paul TAFEM
 
             <div class="experience-timeline">
 
-
-                <!-- EXPÉRIENCE 1 : YSEM -->
-                <article class="experience-item">
-                    <div class="experience-timeline-marker">
-                        <span></span>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-card-top">
-                            <div class="experience-company-icon">
-                                <i class="fa-solid fa-bullhorn"></i>
-                            </div>
-
-                            <span class="experience-index">01</span>
+                {% for item in experiences %}
+            
+                    <article class="experience-item">
+            
+                        <div class="experience-timeline-marker">
+                            <span></span>
                         </div>
-
-                        <div class="experience-card-content">
-                            <div class="experience-meta">
-                                <span class="experience-status">
-                                    <span></span>
-                                    Fonction professionnelle
+            
+                        <div class="experience-card">
+            
+                            <div class="experience-card-top">
+            
+                                <div class="experience-company-icon">
+                                    <i class="{{ item.icon_class }}"></i>
+                                </div>
+            
+                                <span class="experience-index">
+                                    {{ forloop.counter|stringformat:"02d" }}
                                 </span>
-                                <span class="experience-domain">Communication & marketing</span>
+            
                             </div>
-
-                            <h3>Responsable Communication & Marketing</h3>
-
-                            <div class="experience-company">
-                                <i class="fa-solid fa-building-columns"></i>
-                                YSEM
+            
+                            <div class="experience-card-content">
+            
+                                <div class="experience-meta">
+            
+                                    <span class="experience-status">
+                                        <span></span>
+                                        {{ item.status }}
+                                    </span>
+            
+                                    <span class="experience-domain">
+                                        {{ item.domain }}
+                                    </span>
+            
+                                </div>
+            
+                                <h3>{{ item.title }}</h3>
+            
+                                <div class="experience-company">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    {{ item.company }}
+                                </div>
+            
+                                {% if item.start_date or item.end_date or item.is_current %}
+                                    <div class="experience-period">
+                                        {% if item.start_date %}
+                                            {{ item.start_date|date:"F Y" }}
+                                        {% endif %}
+            
+                                        {% if item.is_current %}
+                                            — Aujourd'hui
+                                        {% elif item.end_date %}
+                                            — {{ item.end_date|date:"F Y" }}
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+            
+                                <p class="experience-description">
+                                    {{ item.description }}
+                                </p>
+            
+                                {% if item.skills %}
+                                    <h4>{{ item.details_title }}</h4>
+            
+                                    <div class="experience-tags">
+                                        {% for skill in item.get_skills_list %}
+                                            <span>{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+            
                             </div>
-
-                            <p class="experience-description">
-                                Contribution au pilotage de la communication
-                                et du marketing de l'établissement, avec une
-                                attention particulière portée à son image,
-                                à sa visibilité et à la valorisation de ses
-                                activités et initiatives.
-                            </p>
-
-                            <h4>Domaines d'intervention</h4>
-
-                            <div class="experience-tags">
-                                <span>Communication institutionnelle</span>
-                                <span>Stratégie marketing</span>
-                                <span>Visibilité de l'établissement</span>
-                                <span>Campagnes de communication</span>
-                                <span>Événementiel</span>
-                            </div>
+            
                         </div>
-                    </div>
-                </article>
-
-
-                <!-- EXPÉRIENCE 2 : ENSEIGNEMENT -->
-                <article class="experience-item">
-                    <div class="experience-timeline-marker">
-                        <span></span>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-card-top">
-                            <div class="experience-company-icon">
-                                <i class="fa-solid fa-chalkboard-user"></i>
-                            </div>
-
-                            <span class="experience-index">02</span>
-                        </div>
-
-                        <div class="experience-card-content">
-                            <div class="experience-meta">
-                                <span class="experience-status">
-                                    <span></span>
-                                    Transmission des savoirs
-                                </span>
-                                <span class="experience-domain">Enseignement</span>
-                            </div>
-
-                            <h3>Enseignant</h3>
-
-                            <div class="experience-company">
-                                <i class="fa-solid fa-building-columns"></i>
-                                YSEM
-                            </div>
-
-                            <p class="experience-description">
-                                Transmission de connaissances et accompagnement
-                                des apprenants dans l'acquisition de compétences.
-                                Cette expérience s'inscrit dans une démarche
-                                pédagogique axée sur la compréhension des notions,
-                                leur structuration et leur mise en pratique.
-                            </p>
-
-                            <h4>Domaines d'intervention</h4>
-
-                            <div class="experience-tags">
-                                <span>Préparation des enseignements</span>
-                                <span>Transmission des connaissances</span>
-                                <span>Accompagnement pédagogique</span>
-                                <span>Communication</span>
-                                <span>Marketing</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-
-                <!-- EXPÉRIENCE 3 : BANGE BANK -->
-                <article class="experience-item">
-                    <div class="experience-timeline-marker">
-                        <span></span>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-card-top">
-                            <div class="experience-company-icon">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-
-                            <span class="experience-index">03</span>
-                        </div>
-
-                        <div class="experience-card-content">
-                            <div class="experience-meta">
-                                <span class="experience-status">
-                                    <span></span>
-                                    Fonction de contrôle
-                                </span>
-                                <span class="experience-domain">Audit interne</span>
-                            </div>
-
-                            <h3>Auditeur interne</h3>
-
-                            <div class="experience-company">
-                                <i class="fa-solid fa-building-columns"></i>
-                                BANGE BANK Cameroun
-                            </div>
-
-                            <p class="experience-description">
-                                Une expérience qui renforce une approche
-                                professionnelle fondée sur l'analyse,
-                                la méthode, la maîtrise des procédures et
-                                l'attention portée aux mécanismes de contrôle
-                                au sein d'une organisation.
-                            </p>
-
-                            <h4>Compétences mobilisées</h4>
-
-                            <div class="experience-tags">
-                                <span>Analyse</span>
-                                <span>Rigueur professionnelle</span>
-                                <span>Contrôle interne</span>
-                                <span>Respect des procédures</span>
-                                <span>Esprit critique</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-
-                <!-- EXPÉRIENCE 4 : LIGHT SERVICE -->
-                <article class="experience-item">
-                    <div class="experience-timeline-marker">
-                        <span></span>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-card-top">
-                            <div class="experience-company-icon">
-                                <i class="fa-solid fa-lightbulb"></i>
-                            </div>
-
-                            <span class="experience-index">04</span>
-                        </div>
-
-                        <div class="experience-card-content">
-                            <div class="experience-meta">
-                                <span class="experience-status">
-                                    <span></span>
-                                    Initiative entrepreneuriale
-                                </span>
-                                <span class="experience-domain">Entrepreneuriat</span>
-                            </div>
-
-                            <h3>Fondateur</h3>
-
-                            <div class="experience-company">
-                                <i class="fa-solid fa-briefcase"></i>
-                                Light Service
-                            </div>
-
-                            <p class="experience-description">
-                                Une expérience entrepreneuriale qui s'inscrit
-                                dans une démarche d'initiative, de conception
-                                de solutions et de valorisation de projets.
-                                Elle complète le parcours par une perspective
-                                orientée vers l'action et le développement
-                                d'activités.
-                            </p>
-
-                            <h4>Dimensions entrepreneuriales</h4>
-
-                            <div class="experience-tags">
-                                <span>Initiative</span>
-                                <span>Gestion de projet</span>
-                                <span>Organisation</span>
-                                <span>Développement d'activités</span>
-                                <span>Vision stratégique</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
+            
+                    </article>
+            
+                {% empty %}
+            
+                    <p class="experience-empty">
+                        Les expériences professionnelles seront bientôt disponibles.
+                    </p>
+            
+                {% endfor %}
+            
             </div>
         </div>
     </section>
@@ -400,7 +273,7 @@ Expérience professionnelle | Paul TAFEM
                 </div>
 
                 <div class="experience-cta-actions">
-                    <a href="{% url 'home' %}#contact" class="experience-button experience-button-primary">
+                    <a href="{% url 'contact' %}"  class="experience-button experience-button-primary">
                         Me contacter
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
@@ -415,5 +288,69 @@ Expérience professionnelle | Paul TAFEM
     </section>
 
 </main>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    
+        const timeline = document.querySelector(
+            ".experience-page .experience-timeline"
+        );
+    
+        if (!timeline) return;
+    
+        const cards = Array.from(
+            timeline.querySelectorAll(".experience-card")
+        );
+    
+        if (!cards.length) return;
+    
+        function equalizeExperienceCards() {
+    
+            // Réinitialiser les hauteurs pour mesurer
+            // la hauteur réelle de chaque expérience.
+            cards.forEach(function (card) {
+                card.style.height = "auto";
+            });
+    
+            // Rechercher la carte la plus haute.
+            let maxHeight = 0;
+    
+            cards.forEach(function (card) {
+                const height = card.getBoundingClientRect().height;
+    
+                if (height > maxHeight) {
+                    maxHeight = height;
+                }
+            });
+    
+            // Appliquer cette hauteur à toutes les cartes.
+            cards.forEach(function (card) {
+                card.style.height = maxHeight + "px";
+            });
+        }
+    
+        // Calcul initial
+        equalizeExperienceCards();
+    
+        // Recalcul après chargement des polices.
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(equalizeExperienceCards);
+        }
+    
+        // Recalcul lorsque la largeur de la fenêtre change.
+        let resizeTimer;
+    
+        window.addEventListener("resize", function () {
+            clearTimeout(resizeTimer);
+    
+            resizeTimer = setTimeout(function () {
+                equalizeExperienceCards();
+            }, 150);
+        });
+    
+    });
+    </script>
+    
 
 {% endblock %}

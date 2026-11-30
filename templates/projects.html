@@ -1,0 +1,271 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mes projets | Paul TAFEM{% endblock %}
+
+{% block content %}
+
+<main class="projects-page">
+
+    <!-- INTRODUCTION -->
+    <section class="projects-hero">
+        <div class="projects-hero-glow"></div>
+
+        <div class="projects-container projects-hero-content">
+            <div class="projects-eyebrow">
+                <span class="projects-eyebrow-line"></span>
+                MES PROJETS
+            </div>
+
+            <h1>
+                Des projets concrets,<br>
+                des <span>résultats mesurables.</span>
+            </h1>
+
+            <p class="projects-hero-description">
+                Découvrez une sélection de projets sur lesquels j’ai eu
+                l’opportunité de travailler. Chaque projet illustre mon
+                approche : stratégie, créativité et performance au service
+                d’objectifs concrets.
+            </p>
+
+            <div class="projects-hero-stats">
+                <div>
+                    <strong>{{ projects|length }}</strong>
+                    <span>Projet{{ projects|length|pluralize }}</span>
+                </div>
+                <div class="projects-stat-divider"></div>
+                <div>
+                    <strong>4</strong>
+                    <span>Domaines d’expertise</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LISTE DES PROJETS -->
+    <section class="projects-list-section">
+        <div class="projects-container">
+
+            <!-- FILTRES -->
+            <div class="projects-toolbar">
+                <div class="projects-section-heading">
+                    <span class="projects-section-label">PORTFOLIO</span>
+                    <h2>Une sélection de réalisations</h2>
+                    <p>
+                        Des idées transformées en actions et en expériences
+                        concrètes.
+                    </p>
+                </div>
+
+                <nav class="projects-filters" aria-label="Filtrer les projets">
+
+                    <a
+                        href="{% url 'projects' %}"
+                        class="project-filter {% if selected_category == 'tous' %}active{% endif %}"
+                        {% if selected_category == 'tous' %}aria-current="page"{% endif %}
+                    >
+                        Tous
+                    </a>
+
+                    {% for value, label in categories %}
+                        <a
+                            href="{% url 'projects' %}?categorie={{ value }}"
+                            class="project-filter {% if selected_category == value %}active{% endif %}"
+                            {% if selected_category == value %}aria-current="page"{% endif %}
+                        >
+                            {{ label }}
+                        </a>
+                    {% endfor %}
+
+                </nav>
+            </div>
+
+
+            <!-- GRILLE -->
+            {% if projects %}
+
+                <div class="projects-grid">
+
+                    {% for project in projects %}
+
+                        <article class="project-card">
+
+                            <a
+                                class="project-card-image-link"
+                                href="{{ project.get_absolute_url }}"
+                                aria-label="Découvrir le projet {{ project.title }}"
+                            >
+                                <div class="project-card-image-wrapper">
+
+                                    <img
+                                        class="project-card-image"
+                                        src="{{ project.image.url }}"
+                                        alt="{{ project.title }}"
+                                        loading="lazy"
+                                    >
+
+                                    <span class="project-category-badge">
+                                        {{ project.get_category_display }}
+                                    </span>
+
+                                    <span class="project-image-overlay"></span>
+
+                                    <span class="project-image-arrow"
+                                          aria-hidden="true">
+                                        ↗
+                                    </span>
+
+                                </div>
+                            </a>
+
+
+                            <div class="project-card-content">
+
+                                <div class="project-card-topline">
+                                    <span class="project-card-category">
+                                        {{ project.get_category_display }}
+                                    </span>
+
+                                    {% if project.is_featured %}
+                                        <span class="project-featured">
+                                            <span aria-hidden="true">✦</span>
+                                            À la une
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+
+                                <h3>
+                                    <a href="{{ project.get_absolute_url }}">
+                                        {{ project.title }}
+                                    </a>
+                                </h3>
+
+                                <p class="project-card-description">
+                                    {{ project.short_description }}
+                                </p>
+
+
+                                <div class="project-card-meta">
+
+                                    {% if project.start_year %}
+                                        <span>
+                                            <span class="project-meta-icon"
+                                                  aria-hidden="true">◷</span>
+
+                                            {{ project.start_year }}
+
+                                            {% if project.end_year %}
+                                                – {{ project.end_year }}
+                                            {% endif %}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if project.client %}
+                                        <span>
+                                            <span class="project-meta-icon"
+                                                  aria-hidden="true">⌖</span>
+                                            {{ project.client }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="project-card-footer">
+                                    <a
+                                        class="project-detail-link"
+                                        href="{{ project.get_absolute_url }}"
+                                    >
+                                        Voir le détail
+                                        <span aria-hidden="true">→</span>
+                                    </a>
+
+                                    <span class="project-card-index">
+                                        {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="projects-empty-state">
+                    <div class="projects-empty-icon" aria-hidden="true">✦</div>
+
+                    <h3>
+                        {% if selected_category == 'tous' %}
+                            Les projets arrivent bientôt
+                        {% else %}
+                            Aucun projet dans cette catégorie
+                        {% endif %}
+                    </h3>
+
+                    <p>
+                        {% if selected_category == 'tous' %}
+                            Cette section présentera bientôt une sélection
+                            de réalisations professionnelles.
+                        {% else %}
+                            Essayez une autre catégorie pour découvrir
+                            les projets disponibles.
+                        {% endif %}
+                    </p>
+
+                    {% if selected_category != 'tous' %}
+                        <a href="{% url 'projects' %}"
+                           class="projects-button">
+                            Voir tous les projets
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    {% endif %}
+                </div>
+
+            {% endif %}
+
+        </div>
+    </section>
+
+
+    <!-- APPEL À L'ACTION -->
+    <section class="projects-cta-section">
+        <div class="projects-container">
+            <div class="projects-cta">
+                <div class="projects-cta-decoration"></div>
+
+                <div class="projects-cta-content">
+                    <span class="projects-section-label">
+                        CONSTRUISONS ENSEMBLE
+                    </span>
+
+                    <h2>
+                        Vous avez un projet<br>
+                        <span>à concrétiser ?</span>
+                    </h2>
+
+                    <p>
+                        Échangeons sur vos objectifs et imaginons des solutions
+                        de communication, de marketing et de visibilité
+                        adaptées à vos besoins.
+                    </p>
+
+                    <a href="{% url 'home' %}#contact"
+                       class="projects-button">
+                        Me contacter
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

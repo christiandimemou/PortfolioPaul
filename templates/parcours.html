@@ -1,0 +1,363 @@
+
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Mon parcours | Paul TAFEM{% endblock %}
+
+{% block content %}
+
+<main class="journey-page">
+
+    <!-- INTRODUCTION -->
+    <section class="journey-hero">
+        <div class="journey-hero-glow"></div>
+
+        <div class="journey-container journey-hero-grid">
+
+            <div class="journey-hero-content">
+                <span class="journey-eyebrow">
+                    <span class="journey-eyebrow-line"></span>
+                    MON PARCOURS
+                </span>
+
+                <h1>
+                    Un parcours au service
+                    <span>de vos projets.</span>
+                </h1>
+
+                <p>
+                    Mon parcours académique et professionnel me permet
+                    de développer une expertise en communication,
+                    marketing et stratégie digitale. Chaque étape
+                    contribue à enrichir mes compétences et ma capacité
+                    à accompagner les organisations dans leurs projets.
+                </p>
+
+                <div class="journey-hero-actions">
+                    <a href="#formation" class="journey-button">
+                        Découvrir mon parcours
+                        <span aria-hidden="true">↓</span>
+                    </a>
+
+                    <a href="{% url 'contact' %}"
+                       class="journey-secondary-link">
+                        Me contacter
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="journey-hero-visual">
+                <div class="journey-portrait-decoration"></div>
+
+                {% if profile and profile.photo %}
+                    <img
+                        src="{{ profile.photo.url }}"
+                        alt="Portrait de Paul TAFEM"
+                        class="journey-portrait"
+                    >
+                {% else %}
+                    <div class="journey-portrait-placeholder">
+                        <span>PT</span>
+                    </div>
+                {% endif %}
+
+                <div class="journey-floating-note">
+                    <span class="journey-note-dot"></span>
+                    Communication · Marketing · Digital
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- FORMATIONS ET EXPÉRIENCES -->
+    <section class="journey-main-section" id="formation">
+
+        <div class="journey-container">
+
+            <div class="journey-section-heading">
+                <span class="journey-section-label">
+                    LES ÉTAPES CLÉS
+                </span>
+
+                <h2>
+                    Construire, apprendre,
+                    <span>évoluer.</span>
+                </h2>
+
+                <p>
+                    Retrouvez les différentes étapes de mon parcours,
+                    de la formation aux expériences professionnelles.
+                </p>
+            </div>
+
+
+            <div class="journey-columns">
+
+                <!-- FORMATIONS -->
+                <section class="journey-column">
+
+                    <div class="journey-column-heading">
+                        <div class="journey-column-icon">✦</div>
+
+                        <div>
+                            <h3>Formation académique</h3>
+                            <p>Mon parcours de formation</p>
+                        </div>
+                    </div>
+
+                    <div class="journey-timeline">
+
+                        {% for item in formations %}
+                            <article class="journey-item">
+
+                                <span class="journey-timeline-dot"></span>
+
+                                <div class="journey-card">
+
+                                    <div class="journey-card-date">
+                                        {% if item.start_date %}
+                                            <span>
+                                                {{ item.start_date|date:"Y" }}
+                                            </span>
+                                        {% endif %}
+
+                                        {% if item.end_date %}
+                                            <span>
+                                                {{ item.end_date|date:"Y" }}
+                                            </span>
+                                        {% elif item.is_current %}
+                                            <span>En cours</span>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="journey-card-content">
+
+                                        <span class="journey-card-category">
+                                            Formation
+                                        </span>
+
+                                        <h4>{{ item.title }}</h4>
+
+                                        <p class="journey-organization">
+                                            {{ item.organization }}
+                                        </p>
+
+                                        {% if item.location %}
+                                            <p class="journey-location">
+                                                {{ item.location }}
+                                            </p>
+                                        {% endif %}
+
+                                        <p class="journey-description">
+                                            {{ item.description|linebreaksbr }}
+                                        </p>
+
+                                        {% if item.skills %}
+                                            <p class="journey-skills">
+                                                {{ item.skills }}
+                                            </p>
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+                            </article>
+
+                        {% empty %}
+                            <div class="journey-empty">
+                                <h4>Formation à renseigner</h4>
+                                <p>
+                                    Les formations seront affichées ici
+                                    dès leur ajout dans Django Admin.
+                                </p>
+                            </div>
+                        {% endfor %}
+
+                    </div>
+                </section>
+
+
+
+    <!-- CERTIFICATIONS -->
+    {% if certifications %}
+        <section class="journey-certification-section">
+
+            <div class="journey-container">
+
+                <div class="journey-section-heading">
+                    <span class="journey-section-label">
+                        APPRENTISSAGE CONTINU
+                    </span>
+
+                    <h2>
+                        Formations complémentaires
+                        <span>et certifications.</span>
+                    </h2>
+                </div>
+
+                <div class="journey-certification-grid">
+
+                    {% for item in certifications %}
+                        <article class="journey-certification-card">
+
+                            <span class="journey-certification-icon">
+                                ✓
+                            </span>
+
+                            <div>
+                                <h3>{{ item.title }}</h3>
+
+                                <p class="journey-organization">
+                                    {{ item.organization }}
+                                </p>
+
+                                {% if item.start_date %}
+                                    <p class="journey-location">
+                                        {{ item.start_date|date:"Y" }}
+                                    </p>
+                                {% endif %}
+
+                                <p class="journey-description">
+                                    {{ item.description|linebreaksbr }}
+                                </p>
+                            </div>
+
+                        </article>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </section>
+    {% endif %}
+
+
+
+</div>
+</div>
+</section>
+
+<!-- ENGAGEMENTS ET PROJETS -->
+<section class="journey-engagement-section">
+
+    <div class="journey-container">
+
+        <div class="journey-section-heading">
+            <span class="journey-section-label">
+                AU-DELÀ DES FONCTIONS
+            </span>
+
+            <h2>
+                Engagements et
+                <span>projets marquants.</span>
+            </h2>
+
+            <p>
+                Les initiatives et projets qui enrichissent mon
+                expérience, mon sens de l'organisation et ma vision
+                de la communication.
+            </p>
+        </div>
+
+        <div class="journey-engagement-grid">
+
+            {% for item in engagements %}
+                <article class="journey-engagement-card">
+
+                    <span class="journey-engagement-icon">✳</span>
+
+                    <div class="journey-engagement-meta">
+                        {% if item.start_date %}
+                            {{ item.start_date|date:"Y" }}
+                        {% endif %}
+
+                        {% if item.is_current %}
+                            · En cours
+                        {% elif item.end_date %}
+                            — {{ item.end_date|date:"Y" }}
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p class="journey-organization">
+                        {{ item.organization }}
+                    </p>
+
+                    <p class="journey-description">
+                        {{ item.description|linebreaksbr }}
+                    </p>
+
+                    {% if item.skills %}
+                        <p class="journey-skills">
+                            {{ item.skills }}
+                        </p>
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+                <div class="journey-empty journey-empty-wide">
+                    <h3>Des projets à découvrir</h3>
+                    <p>
+                        Cette section présentera les engagements
+                        et projets que tu choisiras de valoriser.
+                    </p>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- COMPÉTENCES ET CONTACT -->
+    <section class="journey-closing-section">
+
+        <div class="journey-container">
+
+            <div class="journey-closing-card">
+
+                <div class="journey-closing-content">
+                    <span class="journey-section-label">
+                        MON ÉVOLUTION
+                    </span>
+
+                    <h2>
+                        Transformer l'expérience
+                        <span>en valeur ajoutée.</span>
+                    </h2>
+
+                    <p>
+                        Chaque formation, chaque responsabilité et
+                        chaque projet contribue à développer une approche
+                        structurée, créative et orientée vers les résultats.
+                    </p>
+
+                    <a href="{% url 'contact' %}"
+                       class="journey-button">
+                        Échangeons sur vos projets
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="journey-closing-visual">
+                    <span class="journey-closing-symbol">PT</span>
+                    <span class="journey-closing-caption">
+                        Apprendre · Créer · Évoluer
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}
