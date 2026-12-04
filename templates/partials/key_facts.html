@@ -1,0 +1,11 @@
+<dl class="key-facts" data-reveal>
+    {% for fact in key_facts %}
+        <div class="key-fact">
+            <dt>{{ fact.label }}</dt>
+            <dd>
+                <strong>{{ fact.value }}</strong>
+                {% if fact.detail %}<span>{{ fact.detail }}</span>{% endif %}
+            </dd>
+        </div>
+    {% endfor %}
+</dl>

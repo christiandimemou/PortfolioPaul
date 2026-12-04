@@ -1,315 +1,41 @@
-
 {% extends "base.html" %}
-{% load static %}
 
-{% block title %}
-Services | Paul TAFEM
-{% endblock %}
+{% block title %}Services | {{ profile.full_name|default:"Portfolio" }}{% endblock %}
 
 {% block content %}
 
-<main class="services-page">
+{% include "partials/page_hero.html" with eyebrow="Services" title="Des services pensés" accent="pour agir sur tous les plans." intro="De la réflexion stratégique à l'exécution opérationnelle, j'accompagne les organisations, marques, institutions et projets dans leurs enjeux de communication et de développement." %}
 
-    <!-- EN-TÊTE DE LA PAGE -->
-    <section class="services-hero">
-        <div class="services-container">
-
-            <span class="services-eyebrow">
-                CE QUE JE PEUX FAIRE POUR VOUS
-            </span>
-
-            <h1>
-                Des idées fortes.<br>
-                <span>Des stratégies qui agissent.</span>
-            </h1>
-
-            <p class="services-intro">
-                J’accompagne les entreprises, les institutions et les
-                organisations dans la conception et la mise en œuvre
-                de stratégies de communication, de marketing et de
-                développement de leur présence digitale.
-            </p>
-
-            <a href="#offres" class="services-hero-button">
-                Découvrir mes services
-                <i class="fa-solid fa-arrow-down"></i>
-            </a>
-
-        </div>
-
-        <div class="services-hero-decoration"></div>
-    </section>
-
-
-    <!-- LISTE DES SERVICES -->
-    <section class="services-list-section" id="offres">
-
-        <div class="services-container">
-
-            <div class="services-section-heading">
-                <span class="services-eyebrow">MES PRESTATIONS</span>
-
-                <h2>
-                    Des solutions adaptées<br>
-                    <span>à vos ambitions.</span>
-                </h2>
-
-                <p>
-                    Chaque organisation a ses objectifs, ses publics et
-                    ses défis. Mes services s’adaptent à vos besoins pour
-                    transformer vos ambitions en actions concrètes.
-                </p>
+<section class="section">
+    <div class="container">
+        {% if services %}
+            <div class="grid grid--3">
+                {% for service in services %}
+                    <article class="card service-card" data-reveal>
+                        <div class="card-head">
+                            <span class="icon-badge"><i class="{{ service.icon }}" aria-hidden="true"></i></span>
+                            <span class="card-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                        </div>
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.description }}</p>
+                        {% if service.deliverables_list %}
+                            <ul class="check-list">
+                                {% for item in service.deliverables_list %}<li>{{ item }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                        <a href="{% url 'contact' %}?service={{ service.pk }}#formulaire" class="link-arrow card-link">
+                            Discuter de ce service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                {% endfor %}
             </div>
+        {% else %}
+            <p class="empty-state">Les services seront bientôt disponibles.</p>
+        {% endif %}
+    </div>
+</section>
 
-
-            <div class="services-grid">
-
-                <!-- SERVICE 01 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">01</span>
-                        <i class="fa-solid fa-chess service-icon"></i>
-                    </div>
-
-                    <h3>Stratégie de communication</h3>
-
-                    <p>
-                        Définition d’une vision claire et d’un plan
-                        d’action cohérent pour renforcer votre visibilité
-                        et atteindre vos objectifs.
-                    </p>
-
-                    <ul>
-                        <li>Audit de communication</li>
-                        <li>Élaboration de stratégies</li>
-                        <li>Plans de communication</li>
-                        <li>Conseil et positionnement</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 02 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">02</span>
-                        <i class="fa-solid fa-building service-icon"></i>
-                    </div>
-
-                    <h3>Communication institutionnelle</h3>
-
-                    <p>
-                        Valorisation de l’image, des missions et des
-                        engagements de votre organisation auprès de
-                        ses différents publics.
-                    </p>
-
-                    <ul>
-                        <li>Communication interne et externe</li>
-                        <li>Relations avec les publics</li>
-                        <li>Supports institutionnels</li>
-                        <li>Communication événementielle</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 03 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">03</span>
-                        <i class="fa-solid fa-bullhorn service-icon"></i>
-                    </div>
-
-                    <h3>Publicité et campagnes digitales</h3>
-
-                    <p>
-                        Conception de campagnes créatives pour faire
-                        connaître vos produits, vos services ou vos
-                        initiatives et susciter l’engagement.
-                    </p>
-
-                    <ul>
-                        <li>Conception de campagnes</li>
-                        <li>Messages publicitaires</li>
-                        <li>Campagnes sponsorisées</li>
-                        <li>Suivi des performances</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 04 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">04</span>
-                        <i class="fa-solid fa-chart-line service-icon"></i>
-                    </div>
-
-                    <h3>Marketing digital et réseaux sociaux</h3>
-
-                    <p>
-                        Développement de votre présence en ligne grâce
-                        à une stratégie éditoriale structurée et à des
-                        actions adaptées à vos communautés.
-                    </p>
-
-                    <ul>
-                        <li>Stratégie social media</li>
-                        <li>Calendrier éditorial</li>
-                        <li>Animation des communautés</li>
-                        <li>Analyse des résultats</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 05 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">05</span>
-                        <i class="fa-solid fa-fingerprint service-icon"></i>
-                    </div>
-
-                    <h3>Branding et identité de marque</h3>
-
-                    <p>
-                        Construction d’une identité cohérente et
-                        différenciante pour exprimer la personnalité
-                        et les valeurs de votre marque.
-                    </p>
-
-                    <ul>
-                        <li>Positionnement de marque</li>
-                        <li>Identité visuelle et éditoriale</li>
-                        <li>Univers de marque</li>
-                        <li>Cohérence des supports</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 06 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">06</span>
-                        <i class="fa-solid fa-pen-nib service-icon"></i>
-                    </div>
-
-                    <h3>Création de contenus</h3>
-
-                    <p>
-                        Création de contenus utiles, attractifs et
-                        adaptés à vos supports pour transmettre vos
-                        messages avec impact.
-                    </p>
-
-                    <ul>
-                        <li>Rédaction professionnelle</li>
-                        <li>Contenus pour le web</li>
-                        <li>Publications pour les réseaux sociaux</li>
-                        <li>Supports de présentation</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 07 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">07</span>
-                        <i class="fa-solid fa-calendar-check service-icon"></i>
-                    </div>
-
-                    <h3>Événementiel et activation</h3>
-
-                    <p>
-                        Conception et coordination d’événements qui
-                        favorisent les rencontres, l’expérience de
-                        marque et la mobilisation des publics.
-                    </p>
-
-                    <ul>
-                        <li>Conception d’événements</li>
-                        <li>Coordination opérationnelle</li>
-                        <li>Animations et activations</li>
-                        <li>Communication événementielle</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 08 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">08</span>
-                        <i class="fa-solid fa-laptop-code service-icon"></i>
-                    </div>
-
-                    <h3>Accompagnement web et digital</h3>
-
-                    <p>
-                        Appui à la création et à l’amélioration de vos
-                        outils numériques pour renforcer votre
-                        visibilité et faciliter vos activités.
-                    </p>
-
-                    <ul>
-                        <li>Sites web et WordPress</li>
-                        <li>Amélioration de contenus web</li>
-                        <li>Référencement naturel (SEO)</li>
-                        <li>Conseil en outils numériques</li>
-                    </ul>
-                </article>
-
-
-                <!-- SERVICE 09 -->
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-number">09</span>
-                        <i class="fa-solid fa-handshake service-icon"></i>
-                    </div>
-
-                    <h3>Conseil et accompagnement stratégique</h3>
-
-                    <p>
-                        Accompagnement des responsables et des équipes
-                        dans la structuration de leurs projets et
-                        l’amélioration de leurs actions de communication.
-                    </p>
-
-                    <ul>
-                        <li>Analyse des besoins</li>
-                        <li>Recommandations opérationnelles</li>
-                        <li>Accompagnement de projets</li>
-                        <li>Évaluation des actions</li>
-                    </ul>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- APPEL À L'ACTION -->
-    <section class="services-cta">
-        <div class="services-container services-cta-content">
-
-            <div>
-                <span class="services-eyebrow">UN PROJET EN TÊTE ?</span>
-
-                <h2>
-                    Donnons vie à<br>
-                    <span>vos ambitions.</span>
-                </h2>
-
-                <p>
-                    Parlons de vos objectifs et construisons ensemble
-                    une approche adaptée à vos besoins.
-                </p>
-            </div>
-
-            <a href="{% url 'home' %}#contact" class="services-contact-button">
-                Discutons de votre projet
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-    </section>
-
-</main>
+{% url 'projects' as projects_url %}
+{% include "partials/cta.html" with eyebrow="Un projet en tête ?" title="Construisons ensemble" accent="une réponse adaptée." text="Parlons de vos objectifs : je vous propose une approche ajustée à vos besoins et à vos moyens." button_label="Discutons de votre projet" secondary_url=projects_url secondary_label="Voir des projets réalisés" %}
 
 {% endblock %}

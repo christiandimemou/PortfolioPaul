@@ -1,231 +1,119 @@
-
 {% extends "base.html" %}
 
-{% block title %}{{ project.title }} | Paul TAFEM{% endblock %}
+{% block title %}{{ project.title }} | {{ profile.full_name|default:"Portfolio" }}{% endblock %}
+{% block meta_description %}{{ project.short_description|truncatechars:160 }}{% endblock %}
+{% block og_title %}{{ project.title }}{% endblock %}
 
 {% block content %}
 
-<main class="project-detail-page">
+<section class="page-hero page-hero--project">
+    <div class="page-hero-bg" aria-hidden="true"></div>
+    <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="{% url 'home' %}">Accueil</a>
+            <span aria-hidden="true">/</span>
+            <a href="{% url 'projects' %}">Projets</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ project.title }}</span>
+        </nav>
 
-    <!-- FIL D'ARIANE -->
-    <section class="project-detail-hero">
-        <div class="project-detail-container">
-
-            <nav class="project-breadcrumb" aria-label="Fil d’Ariane">
-                <a href="{% url 'home' %}">Accueil</a>
-                <span aria-hidden="true">/</span>
-                <a href="{% url 'projects' %}">Projets</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">{{ project.title }}</span>
-            </nav>
-
-            <div class="project-detail-heading">
-
-                <span class="project-detail-eyebrow">
-                    <span></span>
-                    {{ project.get_category_display }}
-                </span>
-
-                <h1>{{ project.title }}</h1>
-
-                <p class="project-detail-intro">
-                    {{ project.short_description }}
-                </p>
-
-                <div class="project-detail-facts">
-
-                    {% if project.client %}
-                        <div class="project-detail-fact">
-                            <span class="project-fact-label">ORGANISATION</span>
-                            <strong>{{ project.client }}</strong>
-                        </div>
-                    {% endif %}
-
-                    {% if project.location %}
-                        <div class="project-detail-fact">
-                            <span class="project-fact-label">LIEU</span>
-                            <strong>{{ project.location }}</strong>
-                        </div>
-                    {% endif %}
-
-                    {% if project.start_year %}
-                        <div class="project-detail-fact">
-                            <span class="project-fact-label">PÉRIODE</span>
-                            <strong>
-                                {{ project.start_year }}
-                                {% if project.end_year %}
-                                    – {{ project.end_year }}
-                                {% endif %}
-                            </strong>
-                        </div>
-                    {% endif %}
-
-                </div>
-
-            </div>
-        </div>
-    </section>
+        <p class="eyebrow">
+            {% for tag in project.tags_list %}{{ tag }}{% if not forloop.last %} · {% endif %}{% empty %}{{ project.category|default:"Projet" }}{% endfor %}
+        </p>
+        <h1>{{ project.title }}</h1>
+        <p class="lead">{{ project.short_description }}</p>
+    </div>
+</section>
 
 
-    <!-- IMAGE PRINCIPALE -->
-    <section class="project-detail-visual-section">
-        <div class="project-detail-container">
+<section class="section section--flush-top">
+    <div class="container">
 
-            <figure class="project-detail-visual">
-                <img
-                    src="{{ project.image.url }}"
-                    alt="{{ project.title }}"
-                >
-                <figcaption>
-                    {{ project.title }}
-                </figcaption>
+        {% if project.image %}
+            <figure class="project-cover" data-reveal>
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" fetchpriority="high" decoding="async">
             </figure>
+        {% endif %}
+
+        <div class="project-layout">
+
+            <article class="prose">
+                <h2>Le projet</h2>
+                {{ project.description|linebreaks }}
+
+                {% if project.objectives %}
+                    <h2>Objectifs</h2>
+                    {{ project.objectives|linebreaks }}
+                {% endif %}
+
+                {% if project.achievements %}
+                    <h2>Réalisations</h2>
+                    {{ project.achievements|linebreaks }}
+                {% endif %}
+
+                {% if project.results %}
+                    <h2>Résultats et impact</h2>
+                    {{ project.results|linebreaks }}
+                {% endif %}
+            </article>
+
+            <aside class="project-aside">
+                <dl class="info-list">
+                    {% if project.category %}
+                        <div><dt>Catégorie</dt><dd>{{ project.category }}</dd></div>
+                    {% endif %}
+                    {% if project.client %}
+                        <div><dt>Organisation</dt><dd>{{ project.client }}</dd></div>
+                    {% endif %}
+                    {% if project.location %}
+                        <div><dt>Lieu</dt><dd>{{ project.location }}</dd></div>
+                    {% endif %}
+                    {% if project.period %}
+                        <div><dt>Période</dt><dd>{{ project.period }}</dd></div>
+                    {% endif %}
+                </dl>
+
+                {% if project.external_url %}
+                    <a href="{{ project.external_url }}" class="btn btn-ghost btn-block" target="_blank" rel="noopener noreferrer">
+                        Voir en ligne <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                {% endif %}
+            </aside>
 
         </div>
-    </section>
 
-
-    <!-- PRÉSENTATION -->
-    <section class="project-detail-body-section">
-        <div class="project-detail-container">
-
-            <div class="project-detail-layout">
-
-                <article class="project-detail-main">
-
-                    <span class="project-detail-section-label">
-                        PRÉSENTATION DU PROJET
-                    </span>
-
-                    <h2>Le projet en quelques mots</h2>
-
-                    <div class="project-detail-richtext">
-                        {{ project.description|linebreaks }}
-                    </div>
-
-
-                    {% if project.objectives %}
-                        <div class="project-detail-content-block">
-                            <h2>Objectifs</h2>
-
-                            <div class="project-detail-richtext">
-                                {{ project.objectives|linebreaks }}
-                            </div>
-                        </div>
-                    {% endif %}
-
-
-                    {% if project.achievements %}
-                        <div class="project-detail-content-block">
-                            <h2>Réalisations</h2>
-
-                            <div class="project-detail-richtext">
-                                {{ project.achievements|linebreaks }}
-                            </div>
-                        </div>
-                    {% endif %}
-
-
-                    {% if project.results %}
-                        <div class="project-detail-content-block">
-                            <h2>Résultats et impact</h2>
-
-                            <div class="project-detail-richtext">
-                                {{ project.results|linebreaks }}
-                            </div>
-                        </div>
-                    {% endif %}
-
-                </article>
-
-
-                <!-- PANNEAU LATÉRAL -->
-                <aside class="project-detail-sidebar">
-
-                    <div class="project-detail-sidebar-card">
-
-                        <span class="project-detail-section-label">
-                            EN BREF
-                        </span>
-
-                        <h3>Informations clés</h3>
-
-                        <dl class="project-detail-info-list">
-
-                            <div>
-                                <dt>Catégorie</dt>
-                                <dd>{{ project.get_category_display }}</dd>
-                            </div>
-
-                            {% if project.client %}
-                                <div>
-                                    <dt>Organisation</dt>
-                                    <dd>{{ project.client }}</dd>
-                                </div>
-                            {% endif %}
-
-                            {% if project.location %}
-                                <div>
-                                    <dt>Lieu</dt>
-                                    <dd>{{ project.location }}</dd>
-                                </div>
-                            {% endif %}
-
-                            {% if project.start_year %}
-                                <div>
-                                    <dt>Période</dt>
-                                    <dd>
-                                        {{ project.start_year }}
-                                        {% if project.end_year %}
-                                            – {{ project.end_year }}
-                                        {% endif %}
-                                    </dd>
-                                </div>
-                            {% endif %}
-
-                        </dl>
-
-                        <a href="{% url 'projects' %}"
-                           class="project-back-button">
-                            <span aria-hidden="true">←</span>
-                            Retour aux projets
+        {% if gallery %}
+            <div class="gallery">
+                {% for photo in gallery %}
+                    <figure data-reveal>
+                        <a href="{{ photo.image.url }}" target="_blank" rel="noopener">
+                            <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:project.title }}" loading="lazy" decoding="async">
                         </a>
-
-                    </div>
-
-                </aside>
-
+                        {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+                    </figure>
+                {% endfor %}
             </div>
-        </div>
-    </section>
+        {% endif %}
 
-
-    <!-- CONTACT -->
-    <section class="project-detail-contact-section">
-        <div class="project-detail-container">
-
-            <div class="project-detail-contact">
-                <span class="project-detail-section-label">
-                    ET SI NOUS ALLIONS PLUS LOIN ?
-                </span>
-
-                <h2>Parlons de votre prochain projet.</h2>
-
-                <p>
-                    Vous avez un besoin en communication, en marketing
-                    ou en stratégie digitale ? Échangeons sur vos objectifs.
-                </p>
-
-                <a href="{% url 'home' %}#contact"
-                   class="project-contact-button">
-                    Me contacter
-                    <span aria-hidden="true">→</span>
+        <nav class="pager" aria-label="Autres projets">
+            {% if previous_project %}
+                <a href="{{ previous_project.get_absolute_url }}" class="pager-link">
+                    <span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Projet précédent</span>
+                    <strong>{{ previous_project.title }}</strong>
                 </a>
-            </div>
+            {% else %}<span></span>{% endif %}
 
-        </div>
-    </section>
+            {% if next_project %}
+                <a href="{{ next_project.get_absolute_url }}" class="pager-link pager-link--next">
+                    <span>Projet suivant <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <strong>{{ next_project.title }}</strong>
+                </a>
+            {% endif %}
+        </nav>
 
-</main>
+    </div>
+</section>
+
+{% include "partials/cta.html" with eyebrow="Et si nous allions plus loin ?" title="Parlons de votre" accent="prochain projet." %}
 
 {% endblock %}

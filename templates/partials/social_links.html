@@ -1,0 +1,12 @@
+{% if social_links %}
+    <ul class="social-links">
+        {% for account in social_links %}
+            <li>
+                <a href="{{ account.url }}" target="_blank" rel="noopener noreferrer"
+                   aria-label="{{ account.display_label }} (nouvel onglet)" title="{{ account.display_label }}">
+                    <i class="{{ account.icon }}" aria-hidden="true"></i>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

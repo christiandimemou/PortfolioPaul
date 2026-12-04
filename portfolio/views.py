@@ -1,145 +1,182 @@
+import logging
+
+from django.conf import settings
 from django.contrib import messages
-from django.shortcuts import render, get_object_or_404, redirect
-from .models import Profile
-from .models import Project, JourneyItem, ProfessionalExperience
+from django.core.mail import EmailMessage
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+
 from .forms import ContactForm
+from .models import (
+    ContactMessage,
+    Expertise,
+    JourneyItem,
+    KeyFact,
+    ProfessionalExperience,
+    Profile,
+    Project,
+    ProjectCategory,
+    Service,
+    SocialAccount,
+    Strength,
+    Tool,
+)
+
+# `profile` et `social_links` sont injectés dans tous les templates par
+# portfolio.context_processors.site_profile.
+
+logger = logging.getLogger(__name__)
+
+HOME_PREVIEW_LIMIT = 3
 
 
 def home(request):
-    profile = Profile.objects.first()
+    projects = Project.objects.visible().select_related("category")
+    featured = list(projects.filter(is_featured=True)[:HOME_PREVIEW_LIMIT])
 
     context = {
-        "profile": profile,
+        "key_facts": KeyFact.objects.visible(),
+        "expertises": Expertise.objects.visible(),
+        "experiences": ProfessionalExperience.objects.visible()[:HOME_PREVIEW_LIMIT],
+        "featured_projects": featured or projects[:HOME_PREVIEW_LIMIT],
     }
-
     return render(request, "home.html", context)
 
 
 def about(request):
-    profile = Profile.objects.first()
-
     context = {
-        "profile": profile,
+        "key_facts": KeyFact.objects.visible(),
+        "strengths": Strength.objects.visible(),
     }
-
     return render(request, "about.html", context)
 
 
-
 def experience(request):
-
-    experiences = ProfessionalExperience.objects.filter(
-        is_active=True
-    )
-
-    context = {
-        "experiences": experiences,
-    }
-
-    return render(
-        request,
-        "experience.html",
-        context,
-    )
-
-
+    experiences = ProfessionalExperience.objects.visible()
+    return render(request, "experience.html", {"experiences": experiences})
 
 
 def expertise(request):
-    profile = Profile.objects.first()
-
     context = {
-        "profile": profile,
+        "expertises": Expertise.objects.visible(),
+        "tools": Tool.objects.visible(),
     }
-
     return render(request, "expertise.html", context)
 
 
-
 def services(request):
-    profile = Profile.objects.first()
-
-    context = {
-        "profile": profile,
-    }
-
-    return render(request, "services.html", context)
+    return render(request, "services.html", {"services": Service.objects.visible()})
 
 
 def projects(request):
-    selected_category = request.GET.get("categorie", "tous")
+    project_list = Project.objects.visible().select_related("category")
 
-    project_list = Project.objects.filter(is_active=True)
+    # Seules les catégories contenant au moins un projet publié sont proposées.
+    categories = ProjectCategory.objects.filter(
+        projects__is_active=True
+    ).distinct()
 
-    valid_categories = {
-        choice[0] for choice in Project.CATEGORY_CHOICES
-    }
-
-    if selected_category in valid_categories:
-        project_list = project_list.filter(
-            category=selected_category
-        )
+    selected = request.GET.get("categorie", "")
+    if selected and categories.filter(slug=selected).exists():
+        project_list = project_list.filter(category__slug=selected)
     else:
-        selected_category = "tous"
+        selected = ""
 
     context = {
         "projects": project_list,
-        "selected_category": selected_category,
-        "categories": Project.CATEGORY_CHOICES,
+        "categories": categories,
+        "selected_category": selected,
     }
-
     return render(request, "projects.html", context)
 
 
 def project_detail(request, slug):
     project = get_object_or_404(
-        Project,
+        Project.objects.visible().select_related("category"),
         slug=slug,
-        is_active=True,
     )
 
-    return render(
-        request,
-        "project_detail.html",
-        {"project": project},
-    )
+    # Projets précédent / suivant dans l'ordre d'affichage du site.
+    ordered = list(Project.objects.visible().only("pk", "title", "slug"))
+    index = next(i for i, p in enumerate(ordered) if p.pk == project.pk)
+
+    context = {
+        "project": project,
+        "gallery": project.gallery.all(),
+        "previous_project": ordered[index - 1] if index > 0 else None,
+        "next_project": ordered[index + 1] if index + 1 < len(ordered) else None,
+    }
+    return render(request, "project_detail.html", context)
 
 
 def parcours(request):
-    parcours_items = JourneyItem.objects.filter(is_active=True)
-    profile = Profile.objects.first()
+    # Une seule requête, puis répartition par catégorie.
+    grouped = {key: [] for key, _ in JourneyItem.CATEGORY_CHOICES}
+    for item in JourneyItem.objects.visible():
+        grouped.setdefault(item.category, []).append(item)
 
     context = {
-        "profile": profile,
-        "formations": parcours_items.filter(category="formation"),
-        "experiences": parcours_items.filter(category="experience"),
-        "engagements": parcours_items.filter(category="engagement"),
-        "certifications": parcours_items.filter(category="certification"),
+        "formations": grouped["formation"],
+        "certifications": grouped["certification"],
+        "engagements": grouped["engagement"],
     }
-
     return render(request, "parcours.html", context)
+
+
+def _notify_owner(contact_message):
+    """Prévient le propriétaire du site par e-mail (sans bloquer le visiteur)."""
+    profile = Profile.objects.first()
+    if not profile or not profile.email:
+        return
+
+    body = (
+        f"Nouveau message reçu depuis le portfolio.\n\n"
+        f"Nom : {contact_message.name}\n"
+        f"E-mail : {contact_message.email}\n"
+        f"Téléphone : {contact_message.phone or '—'}\n"
+        f"Objet : {contact_message.get_subject_display()}\n\n"
+        f"{contact_message.message}\n"
+    )
+    email = EmailMessage(
+        subject=f"[Portfolio] {contact_message.get_subject_display()} — {contact_message.name}",
+        body=body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        to=[profile.email],
+        reply_to=[contact_message.email],
+    )
+    try:
+        email.send()
+    except Exception:  # noqa: BLE001 — l'envoi ne doit jamais casser le formulaire
+        logger.exception("Échec de l'envoi de la notification de contact.")
 
 
 def contact(request):
     if request.method == "POST":
         form = ContactForm(request.POST)
-
         if form.is_valid():
-            form.save()
+            contact_message = form.save()
+            _notify_owner(contact_message)
             messages.success(
                 request,
-                "Votre message a bien été enregistré. "
-                "Merci pour votre prise de contact !",
+                "Merci ! Votre message a bien été envoyé. "
+                "Je vous réponds dans les meilleurs délais.",
             )
-            return redirect("contact")
+            return redirect(reverse("contact") + "#formulaire")
     else:
-        form = ContactForm()
+        initial = {}
+        subject = request.GET.get("objet")
+        if subject in dict(ContactMessage.SUBJECT_CHOICES):
+            initial["subject"] = subject
 
-    return render(
-        request,
-        "contact.html",
-        {"form": form},
-    )
+        service = Service.objects.visible().filter(pk=request.GET.get("service") or 0).first()
+        if service:
+            initial["subject"] = "projet"
+            initial["message"] = f"Bonjour, je souhaite échanger au sujet du service « {service.title} »."
 
+        form = ContactForm(initial=initial)
 
-
+    context = {
+        "form": form,
+        "managed_accounts": SocialAccount.objects.visible().filter(is_managed=True),
+    }
+    return render(request, "contact.html", context)

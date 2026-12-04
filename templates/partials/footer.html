@@ -1,0 +1,68 @@
+<footer class="site-footer">
+
+    <div class="container footer-main">
+
+        <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand">
+                <span class="brand-mark">{{ profile.initials|default:"PT" }}</span>
+                <span class="brand-separator" aria-hidden="true"></span>
+                <span class="brand-name">
+                    {% if profile %}{{ profile.first_name|upper }} <strong>{{ profile.last_name|upper }}</strong>{% endif %}
+                </span>
+            </a>
+
+            {% if profile %}
+                <p>{{ profile.tagline }}</p>
+            {% endif %}
+
+            {% include "partials/social_links.html" %}
+        </div>
+
+        <nav class="footer-col" aria-label="Pied de page">
+            <h2>Navigation</h2>
+            <a href="{% url 'home' %}">Accueil</a>
+            <a href="{% url 'about' %}">À propos</a>
+            <a href="{% url 'experience' %}">Expérience</a>
+            <a href="{% url 'expertise' %}">Expertise</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'projects' %}">Projets</a>
+            <a href="{% url 'parcours' %}">Parcours</a>
+        </nav>
+
+        <div class="footer-col">
+            <h2>Contact</h2>
+            {% if profile.email %}
+                <a href="mailto:{{ profile.email }}">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>{{ profile.email }}
+                </a>
+            {% endif %}
+            {% for phone in profile.phones %}
+                <a href="tel:{{ phone|cut:' ' }}">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>{{ phone }}
+                </a>
+            {% endfor %}
+            {% if profile.whatsapp_url %}
+                <a href="{{ profile.whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp
+                </a>
+            {% endif %}
+            {% if profile.location %}
+                <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ profile.location }}</span>
+            {% endif %}
+            <a href="{% url 'contact' %}" class="link-arrow">
+                Écrire un message <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <p>© {% now "Y" %} {{ profile.full_name|default:"Portfolio" }}. Tous droits réservés.</p>
+        {% if profile.cv %}
+            <a href="{{ profile.cv.url }}" download>
+                Télécharger le CV <i class="fa-solid fa-download" aria-hidden="true"></i>
+            </a>
+        {% endif %}
+    </div>
+
+</footer>

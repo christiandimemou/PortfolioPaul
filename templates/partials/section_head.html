@@ -1,0 +1,16 @@
+{% comment %}
+Titre de section commun.
+Paramètres : eyebrow, title, accent, text, centered (booléen), link_url, link_label.
+{% endcomment %}
+<div class="section-head{% if centered %} section-head--center{% endif %}{% if link_url %} section-head--split{% endif %}" data-reveal>
+    <div>
+        {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+        <h2>{{ title }}{% if accent %} <span class="accent">{{ accent }}</span>{% endif %}</h2>
+        {% if text %}<p class="section-text">{{ text }}</p>{% endif %}
+    </div>
+    {% if link_url %}
+        <a href="{{ link_url }}" class="link-arrow">
+            {{ link_label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    {% endif %}
+</div>

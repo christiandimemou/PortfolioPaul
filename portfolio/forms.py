@@ -57,6 +57,12 @@ class ContactForm(forms.ModelForm):
             ),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["subject"].choices = [("", "Sélectionnez un objet")] + list(
+            ContactMessage.SUBJECT_CHOICES
+        )
+
     def clean_website(self):
         website = self.cleaned_data.get("website", "")
         if website:

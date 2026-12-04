@@ -1,0 +1,12 @@
+{% comment %}
+En-tête commun des pages intérieures.
+Paramètres : eyebrow, title, accent (fin du titre en couleur), intro.
+{% endcomment %}
+<section class="page-hero">
+    <div class="page-hero-bg" aria-hidden="true"></div>
+    <div class="container page-hero-inner">
+        <p class="eyebrow" data-reveal>{{ eyebrow }}</p>
+        <h1 data-reveal>{{ title }}{% if accent %} <span class="accent">{{ accent }}</span>{% endif %}</h1>
+        {% if intro %}<p class="lead" data-reveal>{{ intro }}</p>{% endif %}
+    </div>
+</section>

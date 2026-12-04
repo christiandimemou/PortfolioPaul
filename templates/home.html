@@ -1,300 +1,199 @@
 {% extends "base.html" %}
 
-{% load static %}
-
-
-{% block title %}
-    Paul TAFEM — Communication · Marketing · Publicité
-{% endblock %}
-
+{% block body_class %}page-home{% endblock %}
 
 {% block content %}
-
-
-
 
 <!-- =====================================================
      HERO
 ====================================================== -->
+<section class="hero" id="accueil">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
 
-<main>
-
-<section
-    id="accueil"
-    class="hero-section"
->
-
-    <!-- Background effects -->
-
-    <div class="hero-grid"></div>
-
-    <div class="hero-glow hero-glow-left"></div>
-
-    <div class="hero-glow hero-glow-right"></div>
-
-
-    <div class="container hero-container">
-
-        <!-- =============================================
-             LEFT SIDE
-        ============================================== -->
+    <div class="container hero-inner">
 
         <div class="hero-content">
-
-            <div class="hero-category reveal reveal-delay-1">
-
-                <span class="category-line"></span>
-
-                <span>
-                    {{ profile.profession }}
-                </span>
-
-            </div>
-
-
-            <h1 class="hero-title reveal reveal-delay-2">
-
-                {{ profile.hero_title|safe }}
-
-            </h1>
-
-
-            <p class="hero-description reveal reveal-delay-3">
-
-                {{ profile.short_description }}
-
-            </p>
-
-
-            <!-- CTA -->
-
-            <div class="hero-actions reveal reveal-delay-4">
-
-                <a
-                    href="{% url 'projects' %}"
-                    class="btn btn-primary"
-                >
-                    <i class="fa-regular fa-folder-open"></i>
-
-                    <span>
-                        Voir mes projets
-                    </span>
-
-                    <i class="fa-solid fa-arrow-right btn-arrow"></i>
-                </a>
-
-
-                {% if profile.cv %}
-
-                    <a
-                        href="{{ profile.cv.url }}"
-                        class="btn btn-secondary"
-                        download
-                    >
-
-                        <i class="fa-solid fa-download"></i>
-
-                        <span>
-                            Télécharger CV
-                        </span>
-
-                    </a>
-
-                {% endif %}
-
-
-                <a
-                    href="{% url 'contact' %}"
-                    class="btn btn-outline"
-                >
-
-                    <i class="fa-regular fa-envelope"></i>
-
-                    <span>
-                        Me contacter
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <!-- Location -->
-
-            <div class="hero-meta reveal reveal-delay-5">
-
-                <div class="meta-line">
-
-                    <i class="fa-solid fa-location-dot"></i>
-
-                    <span>
-                        {{ profile.city }} · {{ profile.country }}
-                    </span>
-
-                </div>
-
-
-                <div class="meta-line availability">
-
-                    <span class="availability-dot"></span>
-
-                    <span>
-                        {{ profile.availability }}
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <!-- Social links -->
-
-            <div class="hero-socials reveal reveal-delay-6">
-
-                {% if profile.linkedin %}
-
-                    <a
-                        href="{{ profile.linkedin }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                    >
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-
-                {% endif %}
-
-
-                {% if profile.facebook %}
-
-                    <a
-                        href="{{ profile.facebook }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Facebook"
-                    >
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-
-                {% endif %}
-
-
-
-            </div>
-
-        </div>
-
-
-        <!-- =============================================
-             RIGHT SIDE
-        ============================================== -->
-
-        <div class="hero-visual reveal reveal-delay-3">
-
-           
-
-            <div class="portrait-shape"></div>
-
-
-            {% if profile.photo %}
-
-                <div class="portrait-wrapper">
-
-                    <img
-                        src="{{ profile.photo.url }}"
-                        alt="Portrait professionnel de {{ profile.first_name }} {{ profile.last_name }}"
-                        class="portrait-image"
-                    >
-
-                </div>
-
-            {% else %}
-
-                <div class="portrait-placeholder">
-
-                    <i class="fa-regular fa-user"></i>
-
-                </div>
-
+            {% if profile.profession %}
+                <p class="eyebrow" data-reveal>{{ profile.profession }}</p>
             {% endif %}
 
+            <h1 class="hero-title" data-reveal>
+                {{ profile.hero_title|default:"Bienvenue" }}{% if profile.hero_title_accent %} <em>{{ profile.hero_title_accent }}</em>{% endif %}
+            </h1>
 
-            <!-- Signature card -->
+            {% if profile.short_description %}
+                <p class="hero-description" data-reveal>{{ profile.short_description }}</p>
+            {% endif %}
 
-            <div class="signature-card">
-
-                <div class="signature">
-                    Paul TAFEM
-                </div>
-
-                <div class="signature-line"></div>
-
-                <div class="signature-description">
-
-                    Communication · Marketing ·
-                    Publicité
-
-                </div>
-
+            <div class="hero-actions" data-reveal>
+                <a href="{% url 'projects' %}" class="btn btn-primary">
+                    Découvrir mon travail
+                    <i class="fa-solid fa-arrow-right btn-arrow" aria-hidden="true"></i>
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-ghost">Échanger avec moi</a>
             </div>
 
-
-            <!-- Professional role card -->
-
-            <div class="role-card">
-
-                {% if profile.photo %}
-
-                    <img
-                        src="{{ profile.photo.url }}"
-                        alt=""
-                        class="role-card-photo"
-                    >
-
+            <ul class="hero-meta" data-reveal>
+                {% if profile.location %}
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ profile.location }}</li>
                 {% endif %}
+                {% if profile.is_available and profile.availability %}
+                    <li><span class="status-dot" aria-hidden="true"></span>{{ profile.availability }}</li>
+                {% endif %}
+            </ul>
+        </div>
 
-                <div class="role-card-content">
+        <div class="hero-visual" data-reveal>
+            <div class="portrait-shape" aria-hidden="true"></div>
 
-                    <strong>
-                        Responsable Communication & Marketing
-                    </strong>
-
-                    <span>
-                        <i class="fa-regular fa-user"></i>
-                        YSEM
-                    </span>
-
-                </div>
-
+            <div class="portrait">
+                {% if profile.photo %}
+                    <img src="{{ profile.photo.url }}"
+                         alt="{{ profile.full_name }}, portrait professionnel"
+                         fetchpriority="high" decoding="async">
+                {% else %}
+                    <span class="portrait-initials" aria-hidden="true">{{ profile.initials|default:"PT" }}</span>
+                {% endif %}
             </div>
 
+            {% if profile %}
+                <div class="signature-card">
+                    <span class="signature">{{ profile.full_name }}</span>
+                    <span class="signature-line" aria-hidden="true"></span>
+                    <span class="signature-description">{{ profile.tagline }}</span>
+                </div>
+            {% endif %}
+
+            {% if profile.current_role %}
+                <dl class="role-card">
+                    <div>
+                        <dt>{{ profile.current_role }}</dt>
+                        <dd>{{ profile.current_organization }}</dd>
+                    </div>
+                    {% if profile.secondary_role %}
+                        <div>
+                            <dt>{{ profile.secondary_role }}</dt>
+                            <dd>{{ profile.secondary_organization }}</dd>
+                        </div>
+                    {% endif %}
+                </dl>
+            {% endif %}
         </div>
 
     </div>
-
-
-    <!-- Scroll -->
-
-    <div class="scroll-indicator">
-
-        <span class="mouse-icon">
-
-            <span></span>
-
-        </span>
-
-        <span>
-            SCROLL
-        </span>
-
-        <i class="fa-solid fa-chevron-down"></i>
-
-    </div>
-
 </section>
 
 
+<!-- =====================================================
+     PILIERS
+====================================================== -->
+{% if expertises %}
+<section class="pillars" aria-label="Domaines d'intervention">
+    <div class="container">
+        <ol class="pillars-list">
+            {% for item in expertises %}
+                <li>
+                    <a href="{% url 'expertise' %}#expertise-{{ item.pk }}">
+                        <span class="pillars-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                        {{ item.title }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+{% endif %}
 
-</main>
+
+<!-- =====================================================
+     À PROPOS (APERÇU)
+====================================================== -->
+{% if profile.about_text or key_facts %}
+<section class="section">
+    <div class="container split">
+        <div data-reveal>
+            <p class="eyebrow">À propos</p>
+            <h2 class="h2">{{ profile.about_title }}</h2>
+            {% with paragraphs=profile.about_paragraphs %}
+                {% if paragraphs %}<p class="section-text">{{ paragraphs.0 }}</p>{% endif %}
+            {% endwith %}
+            <a href="{% url 'about' %}" class="link-arrow">
+                En savoir plus sur mon profil <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        {% if key_facts %}
+            {% include "partials/key_facts.html" %}
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+
+<!-- =====================================================
+     EXPÉRIENCE (APERÇU)
+====================================================== -->
+{% if experiences %}
+<section class="section section--alt">
+    <div class="container">
+        {% url 'experience' as experience_url %}
+        {% include "partials/section_head.html" with eyebrow="Expérience" title="Des responsabilités qui réunissent" accent="stratégie et exécution." link_url=experience_url link_label="Tout le parcours professionnel" %}
+
+        <div class="grid grid--3">
+            {% for item in experiences %}
+                {% include "partials/experience_card.html" with compact=True %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<!-- =====================================================
+     PROJETS À LA UNE
+====================================================== -->
+{% if featured_projects %}
+<section class="section">
+    <div class="container">
+        {% url 'projects' as projects_url %}
+        {% include "partials/section_head.html" with eyebrow="Projets sélectionnés" title="Des projets où la communication" accent="devient action." link_url=projects_url link_label="Voir tous les projets" %}
+
+        <div class="grid grid--3">
+            {% for project in featured_projects %}
+                {% include "partials/project_card.html" with show_objective=True %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<!-- =====================================================
+     RECRUTEUR / CONTACT
+====================================================== -->
+<section class="section section--tight">
+    <div class="container">
+        <div class="cta-band cta-band--feature" data-reveal>
+            <div class="cta-band-text">
+                <p class="eyebrow">{% if profile.recruiter_title %}Pour un recruteur{% else %}Contact{% endif %}</p>
+                <h2>{{ profile.recruiter_title|default:"Une opportunité, un projet ou une collaboration ? Échangeons." }}</h2>
+                {% if profile.recruiter_text %}<p>{{ profile.recruiter_text }}</p>{% endif %}
+            </div>
+            <div class="cta-band-actions">
+                <a href="{% url 'contact' %}?objet=emploi" class="btn btn-primary">
+                    Parlons d'une opportunité
+                    <i class="fa-solid fa-arrow-right btn-arrow" aria-hidden="true"></i>
+                </a>
+                {% if profile.cv %}
+                    <a href="{{ profile.cv.url }}" class="btn btn-ghost" download>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i> Télécharger le CV
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
 
 {% endblock %}

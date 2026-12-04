@@ -1,72 +1,56 @@
-
-{% load static %}
-
-<!DOCTYPE html>
-<html lang="fr">
-
+{% load static %}<!DOCTYPE html>
+<html lang="fr" class="no-js">
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="description"
-        content="Portfolio professionnel de Paul TAFEM — Communication, Marketing et Publicité."
-    >
+    <title>{% block title %}{% if profile %}{{ profile.full_name }} — {{ profile.tagline }}{% else %}Portfolio{% endif %}{% endblock %}</title>
 
-    <title>
-        {% block title %}
-            Paul TAFEM — Communication · Marketing · Publicité
-        {% endblock %}
-    </title>
+    {% firstof profile.meta_description profile.short_description as default_description %}
+    <meta name="description" content="{% block meta_description %}{{ default_description|striptags|truncatechars:160 }}{% endblock %}">
+    <meta name="theme-color" content="#061421">
 
-    <!-- Google Fonts -->
+    <!-- Partage sur les réseaux sociaux -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="{% block og_title %}{% if profile %}{{ profile.full_name }} — {{ profile.tagline }}{% endif %}{% endblock %}">
+    <meta property="og:description" content="{{ default_description|striptags|truncatechars:160 }}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    {% if profile.photo %}
+        <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.photo.url }}">
+    {% endif %}
+
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
-
-    <!-- CSS principal -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
-    <!-- Navigation commune à toutes les pages -->
-    {% include "navbar.html" %}
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <!-- Contenu spécifique à chaque page -->
-    {% block content %}
-    {% endblock %}
+    {% include "partials/header.html" %}
 
-    <!-- Footer commun à toutes les pages -->
-    {% include "footer.html" %}
+    <main id="contenu">
+        {% block content %}{% endblock %}
+    </main>
 
-    <!-- Bouton flottant haut / bas -->
-    <button
-        type="button"
-        id="page-navigation-arrow"
-        class="page-navigation-arrow"
-        aria-label="Aller en bas de la page"
-        title="Aller en bas de la page"
-    >
+    {% include "partials/footer.html" %}
+
+    <button type="button" id="page-navigation-arrow" class="page-arrow"
+            aria-label="Aller en bas de la page" title="Aller en bas de la page">
         <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
     </button>
 
-    <!-- JavaScript principal -->
-    <script src="{% static 'js/script.js' %}"></script>
-
+    <script src="{% static 'js/script.js' %}" defer></script>
 </body>
-
 </html>

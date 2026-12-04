@@ -1,0 +1,42 @@
+{% with current=request.resolver_match.url_name %}
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+
+        <a href="{% url 'home' %}" class="brand" aria-label="Accueil">
+            <span class="brand-mark">{{ profile.initials|default:"PT" }}</span>
+            <span class="brand-separator" aria-hidden="true"></span>
+            <span class="brand-name">
+                {% if profile %}{{ profile.first_name|upper }} <strong>{{ profile.last_name|upper }}</strong>{% else %}PORTFOLIO{% endif %}
+            </span>
+        </a>
+
+        <nav class="main-nav" id="main-navigation" aria-label="Navigation principale">
+            <a href="{% url 'home' %}" class="nav-link{% if current == 'home' %} active{% endif %}"
+               {% if current == 'home' %}aria-current="page"{% endif %}>Accueil</a>
+            <a href="{% url 'about' %}" class="nav-link{% if current == 'about' %} active{% endif %}"
+               {% if current == 'about' %}aria-current="page"{% endif %}>À propos</a>
+            <a href="{% url 'experience' %}" class="nav-link{% if current == 'experience' %} active{% endif %}"
+               {% if current == 'experience' %}aria-current="page"{% endif %}>Expérience</a>
+            <a href="{% url 'expertise' %}" class="nav-link{% if current == 'expertise' %} active{% endif %}"
+               {% if current == 'expertise' %}aria-current="page"{% endif %}>Expertise</a>
+            <a href="{% url 'services' %}" class="nav-link{% if current == 'services' %} active{% endif %}"
+               {% if current == 'services' %}aria-current="page"{% endif %}>Services</a>
+            <a href="{% url 'projects' %}" class="nav-link{% if current == 'projects' or current == 'project_detail' %} active{% endif %}"
+               {% if current == 'projects' %}aria-current="page"{% endif %}>Projets</a>
+            <a href="{% url 'parcours' %}" class="nav-link{% if current == 'parcours' %} active{% endif %}"
+               {% if current == 'parcours' %}aria-current="page"{% endif %}>Parcours</a>
+
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-sm nav-cta"
+               {% if current == 'contact' %}aria-current="page"{% endif %}>
+                Me contacter
+            </a>
+        </nav>
+
+        <button class="menu-toggle" type="button"
+                aria-label="Ouvrir le menu" aria-controls="main-navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+    </div>
+</header>
+{% endwith %}

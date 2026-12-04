@@ -1,0 +1,28 @@
+<article class="project-card" data-reveal>
+    <a href="{{ project.get_absolute_url }}" class="project-card-media" tabindex="-1" aria-hidden="true">
+        {% if project.image %}
+            <img src="{{ project.image.url }}" alt="" loading="lazy" decoding="async">
+        {% else %}
+            <span class="project-card-placeholder">{{ number|default:forloop.counter|stringformat:"02d" }}</span>
+        {% endif %}
+    </a>
+
+    <div class="project-card-body">
+        <p class="project-card-meta">
+            {% for tag in project.tags_list %}{{ tag }}{% if not forloop.last %} · {% endif %}{% empty %}{{ project.category|default:"" }}{% endfor %}
+        </p>
+
+        <h3><a href="{{ project.get_absolute_url }}" class="stretched-link">{{ project.title }}</a></h3>
+
+        <p>{{ project.short_description }}</p>
+
+        {% if project.objectives and show_objective %}
+            <p class="project-card-objective"><strong>Objectif :</strong> {{ project.objectives|truncatechars:140 }}</p>
+        {% endif %}
+
+        <div class="project-card-footer">
+            <span>{% firstof project.client project.period %}</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </div>
+    </div>
+</article>

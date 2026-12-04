@@ -1,0 +1,25 @@
+{% comment %}
+Bandeau d'appel à l'action commun.
+Paramètres : eyebrow, title, accent, text, button_label,
+             secondary_url, secondary_label.
+{% endcomment %}
+<section class="section section--tight">
+    <div class="container">
+        <div class="cta-band" data-reveal>
+            <div class="cta-band-text">
+                {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+                <h2>{{ title|default:"Un projet, une opportunité ?" }}{% if accent %} <span class="accent">{{ accent }}</span>{% endif %}</h2>
+                {% if text %}<p>{{ text }}</p>{% endif %}
+            </div>
+            <div class="cta-band-actions">
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    {{ button_label|default:"Me contacter" }}
+                    <i class="fa-solid fa-arrow-right btn-arrow" aria-hidden="true"></i>
+                </a>
+                {% if secondary_url %}
+                    <a href="{{ secondary_url }}" class="btn btn-ghost">{{ secondary_label }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
